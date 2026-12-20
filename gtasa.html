@@ -1,0 +1,920 @@
+<html lang="en" style="--screen-w: 1320px;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121110">
+<meta name="description" content="TabStationToo runs PCSX2, the PlayStation 2 emulator, compiled to WebAssembly, in this browser tab with a BIOS from your own console and disc images of your own games.">
+<meta name="application-name" content="TabStationToo">
+<title>TabStationToo</title>
+<meta name="monetag" content="dbfcd3613774dd84077b14c8419d46df">
+<script src="https://quge5.com/88/tag.min.js" data-zone="293219" async="" data-cfasync="false"></script>
+<script src="https://alwingulla.com/88/tag.min.js" data-zone="11993930" async="" data-cfasync="false"></script>
+<script>(function(s,u,z,p){s.src=u,s.setAttribute("data-zone",z),p.appendChild(s);})(document.createElement("script"),"https://alwingulla.com/tag.min.js",11993930,document.head||document.documentElement);</script><script src="https://alwingulla.com/tag.min.js" data-zone="11993930"></script>
+<!-- Everything is same-origin: the page is cross-origin isolated (COEP require-corp), so any resource
+     from another origin would be blocked. No CDNs; same-origin, self-hosted fonts. -->
+<!-- First, before anything else loads: on hosts that cannot send the isolation headers (GitHub
+     Pages), coi-serviceworker.js (MIT) adds them from a service worker and reloads the page once.
+     isolation.js configures it. Both do nothing when the server sends the headers. -->
+<script src="isolation.js?v=11b55d97e8ea"></script>
+<script src="coi-serviceworker.js"></script>
+<link rel="icon" href="fiveplay-logo.png" type="image/png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="style.css?v=11b55d97e8ea">
+<link rel="stylesheet" href="library/disc-library.css?v=11b55d97e8ea">
+<link rel="stylesheet" href="library/console-bar.css">
+<link rel="stylesheet" href="library/console-pads.css">
+<link rel="stylesheet" href="library/console-tv.css">
+<link rel="stylesheet" href="fiveplay-gtasa.css?v=fiveplay6">
+<script src="app.js?v=fiveplay5" defer=""></script>
+<!-- The disc library (UI-SPEC.md §15): a module, after app.js, which it talks to through
+     window.PCSX2WebLibrary. It is the one part of the page that reaches another origin (disc art). -->
+<script type="module" src="library/player-library.js?v=11b55d97e8ea"></script>
+<style>:root .inset-x-0[x-data="adblockBanner()"], :root #hero a[download="Unicore.zip"], :root body > div[data-captcha-enable="true"] > div.cleanslate[id^="google-captcha-"] > div.captcha-box, :root html > #__cf_challenge_host__, :root html[data-scrapbook-source][data-scrapbook-create][data-scrapbook-title] > body.no-js > div.main-wrapper[role="main"] > div.main-content, :root html > body.body > div.container > div.content > form > table.optoutForm, :root html > body > div.container > form#unsubscribe-form[onsubmit="submitUnsubscribeForm(event)"], :root html[lang] > body:not([class]):not([id]):not([style]) > div.background-container > div.container > div.captcha-box, :root #plcontent > #bw-cf-root, :root body[data-m][style] > footer ~ #plcontent > #plgate, :root div.grid[aria-hidden="true"]:not([id]):not([style]) + main:not([class]):not([id]):not([style]) ~ div[style="position: fixed; inset: 0px; z-index: 2147483647;"]:not([class]):not([id]), :root html[data-page="macos-download"] > body[data-platform="macos"] > .app_wrap, :root body > .main-wrapper > .main-content > .intro > .checkbox-window, :root html > .cfmd-shadow-host, :root .wp-singular > iframe[srcdoc][allowfullscreen][allow*="clipboard-write"][style*="2147483647"], :root html > #nc-cover:not(body), :root body > .cf-root, :root .cjs-container > #checkbox-window, :root .wp-singular > div[data-sm][style*="2147483647"] > iframe[style*="100%"][allow*="clipboard-write"], :root #ipBar + .main, :root #mainBtn[onclick="startVerify()"], :root #turnstile[onclick="handleClick()"], :root body > .page > .verify-row, :root body > .page > #mainVerifyRow, :root body.wp-singular > div[id$="-overlay"] > div[id$="-container"] > div[class*="-container"] > div[id$="-checkbox-window"], :root html[lang] > body.ishome > div.adult + main.main, :root .flex a[href^="https://s.smartfloralab.com/"], :root div[data-ad-slot-name], :root .post-template-default a[href^="https://go."][href*="/smartpop/"], :root .container a[title="AI Jerk OFF"][href][target="_blank"], :root body > #mdl-register.modal.anm-e.regnow, :root .flex a[href^="http://adpostup.com/"], :root #app-root ~ a[href][target="_blank"][style="position: fixed;top: 0;left: 0;width: 100%;height: 100%;display: block;z-index: 9999999;cursor: auto"], :root #wrapper ~ a[href][target="_blank"][style="position: fixed;top: 0;left: 0;width: 100%;height: 100%;display: block;z-index: 9999999;cursor: auto"], :root .header ~ div[style^="position:fixed;inset:0;z-index:2147483647;background:black;opacity:0.01;height:"], :root #app a[href^="https://t.nettrck.store/"], :root img[width="728"][height="90"], :root button.btn[data-openuri*="/4/"], :root #adbtm[onclick="badr();"], :root a[href^="https://www.polybuzz.ai/"] img.responsive-image, :root .kln > a[href^="https://www.polybuzz.ai/"], :root html[lang][style^="--main-bg-color"] > body:not([class]):not([id]) > div#container[style="visibility: visible;"] > div#banner[style="opacity:0"] ~ main:not([class]):not([id]) > div#message, :root #donate > a[href][style][onclick="thank_you()"][target="_blank"][rel="nofollow"], :root .container a[href^="https://insensitiveshoweraudible.com/"], :root .jwplayer ~ div[style="position:absolute;top:0;left:0;width: 100%;height: 100%;z-index:2147483647"], :root div[style^="position: fixed; inset: 0px; z-index: 2147483647; background: black; opacity: 0.01"], :root .skel-layers-fixed a[href*=".com/smartpop/"], :root [style^="position: fixed; inset: 0px; z-index: 2147483647; background-color: transparent; pointer-events: auto; cursor: auto; margin: 0px; padding: 0px; display: block;"], :root body.glue-body > #cf-modal-overlay, :root .ads-iframe:not([style="position: absolute; left: -10px; top: -10px;"]), :root .ad-content:not(:empty), :root div[style="position: fixed; display: block; width: 100%; height: 100%; inset: 0px; background-color: rgba(0, 0, 0, 0); z-index: 300000;"], :root #weatherad:not(:empty), :root #topbannerad:not(:empty), :root #topBannerAd:not(:empty), :root #ad_img:not(:empty), :root #adContext:not(:empty), :root .ad-300x250:not(.ads), :root [data-ad-width]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root .adunit:not(.text-ad), :root .adslot_1:not(.text-ad), :root #ads-footer:not([style^="position: absolute; left: -5000px"]), :root a.tdn[href^="https://landing.brazzersnetwork.com/"], :root #ads-1:not([style^="position: absolute; left: -5000px"]), :root #adframe:not(frameset):not([style^="position: absolute; left: -5000px"]), :root #ad_slot:not([style^="position: absolute; left: -5000px"]), :root #ad_big:not([style^="position: absolute; left: -5000px"]), :root #ad_area:not([style^="position: absolute; left: -5000px"]), :root #ad_300:not([style^="position: absolute; left: -5000px"]), :root a[dontfo=""][style$="position: absolute; z-index: 2147483647;"], :root [href^="https://join.enjoyx.com/track/"], :root a[href*=".click/?z="][href*="&n"], :root [href^="//taghaugh.com/"], :root div[class$="player-promo-col"], :root [href^="https://www.safestcontentgate.com/"], :root [href^="//cadsecs.com/"], :root [href^="//mellowads.com/"], :root .cjs-container > #verify-window, :root [href^="https://fireads.online/"], :root html[lang="vi"] .sspp-area, :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-desktop-wrapper, :root html[lang="tr"] #aa-wp .container-ads-adjustment, :root body > a.visible[id][href][target="_blank"], :root body > div[style="position: fixed; inset: 0px; z-index: 2147483647; background: transparent; cursor: pointer;"], :root #videojs ~ div[style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 2147483646;"], :root html > #bw-rc-host, :root .close-btn4[onclick="closeAd4()"], :root .close-btn3[onclick="closeAd3()"], :root .close-btn[onclick="closeAd()"], :root #go-to-top + div[id][class], :root .bb ~ main#container .containerAds, :root #midadd:not(:empty), :root #adzerk:not(:empty), :root #advert-header:not(:empty), :root div.card > div#cbRow.checkbox-row[onclick="startVerify()"], :root #tongkatlol ~ script[src^="/shrinke/js/"] ~ .main-content-box > div[style="width:100%;height:110px"], :root body > div[style$="z-index: 2147483647; top: 0px; left: 0px; position: fixed; display: block;"], :root html > body > div.container.m-p > #checkbox-window.checkbox-window, :root .container a[href^="https://seduced.com"][href*="ref="], :root #kt_player .fp-brand, :root a[id][href="https://toolkitspro.com"][rel^="noopener noreferrer"], :root #kt_player #ads_iframe, :root .header-container a[href^="https://candyai.gg/"], :root [src^="//dombnrs.com/"], :root #kt_player ~ #sp-player, :root [href^="https://klsdee.com/"], :root [href^="//producebreed.com/"], :root #modern-player-root ~ div[id^="custom-invisible-overlay-"][class^="custom-popup-overlay-"], :root [href="//xxxrevpushclcdu.com/app.webp"], :root [href^="https://adult.xyz/"], :root .code-block a[href^="https://ewxerd.site/"], :root [href^="https://popcash.net/"], :root a[href^="http://www.poweredbyliquidfire.mobi/"], :root [href^="https://t.mobtyb.com/"], :root [data-lnguri*="vipbox"], :root .reklama:not(.ads), :root a[href^="https://syndication.exdynsrv.com/splash.php"], :root [href*="/afu.php"], :root span[id^="ezoic-pub-ad-placeholder-"], :root ins.adsbygoogle[data-ad-slot], :root ins.adsbygoogle[data-ad-client], :root img[src^="https://s-img.adskeeper.com/"], :root #download a[download="Unicore.zip"], :root guj-ad, :root body[data-clipboard-code] > .main-wrapper, :root gpt-ad, :root div#spot-holder.spot-holder[style="display: block;"], :root div[ow-ad-unit-wrapper], :root div[id^="zergnet-widget"], :root html[lang] > body:not([class]):not([id]):not([style]) > div.container > div.recaptcha-box, :root div[id^="vuukle-ad-"], :root div[id^="taboola-stream-"], :root div[id^="sticky_ad_"], :root div[id^="st"][style^="z-index: 999999999;"], :root div[id^="rc-widget-"], :root html > body > div.content > dl > dd.dd1 > div.min_sider > form#form1[action="unsubscribe.php"], :root div[id^="mrec-leaderboard-"], :root div[id^="gpt_ad_"], :root div[id^="ezoic-pub-ad-"], :root .code-block a[target="_blank"][href^="https://"][href*=".com/"][href*="?key="], :root div[id^="dfp-ad-"], :root div[id^="crt-"][style], :root div[id^="adspot-"], :root a[onclick="openAuc();"], :root ps-connatix-module, :root div[id^="ad_position_"], :root [data-ad-module]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root a[id][href="https://chpadblock.com/"][rel^="noopener noreferrer"], :root div[id^="ad-div-"], :root div[id*="ScriptRoot"], :root div[id*="MarketGid"], :root #banner468:not([style^="position: absolute; left: -5000px"]), :root div[data-id-advertdfpconf], :root div[data-dfp-id], :root div[style="top: 0px; left: 0px; width: 1287px; height: 500px; position: fixed; z-index: 2147483647;"], :root hl-adsense, :root div[data-contentexchange-widget], :root div[data-alias="300x250 Ad 2"], :root div[data-adzone], :root #buy-sell-ads:not(:empty), :root div[data-adunit-path], :root div[data-adname], :root div[data-ad-targeting], :root div[data-ad-region], :root div[data-ad-placeholder], :root div[aria-label="Ads"], :root .google-ad:not(.testAd), :root display-ads, :root #ad_space:not([style^="position: absolute; left: -5000px"]), :root display-ad-component, :root atf-ad-slot, :root aside[id^="adrotate_widgets-"], :root div[style^="position:fixed;inset:0px;z-index:2147483647;background:black;opacity:0.01"], :root aside[aria-label="retailmedia.complimentarySponsored"], :root html[lang] > body#body > * > div.cvh.BlockClicksActivityBusy, :root amp-fx-flying-carpet, :root amp-embed[type="taboola"], :root html > #nochain-demo-frame:not(body), :root html[lang="tr"] #aa-wp .rnd-ads-adjustment, :root amp-connatix-player, :root div[id^="google_dfp_"], :root ad-slot, :root a[href^="https://www.purevpn.com/"][href*="&utm_source=aff-"], :root a[href^="https://www.onlineusershielder.com/"], :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-click-right, :root a[href^="https://financeads.net/tc.php?"], :root a[href^="https://www.mrskin.com/tour"], :root a[href^="https://www.infowarsstore.com/"] > img, :root a[href^="https://www.highperformancecpmgate.com/"], :root amp-ad, :root a[href^="https://www.highcpmrevenuenetwork.com/"], :root a[href^="https://www.get-express-vpn.com/offer/"], :root a[href^="https://lnkxt.bannerator.com/"], :root a[href^="https://www.geekbuying.com/dynamic-ads/"], :root #cmdTextDisplay ~ *, :root [href^="https://groorsoa.net/"], :root a[href*=".sadbaguette.com/"], :root a[href^="https://www.financeads.net/tc.php?"], :root a[href^="https://www.effectiveratecpm.com/"], :root [href^="https://www.herbanomic.com/"] > img, :root a[href^="https://www.dql2clk.com/"], :root [data-template-type="nativead"], :root a[href^="https://www.adultempire.com/"][href*="?partner_id="], :root a[href^="https://www.nutaku.net/signup/landing/"], :root a[href^="https://www.dating-finder.com/signup/?ai_d="], :root a[href^="https://wolf-327b.com/"], :root body > .content-wrapper > .cf-wrap, :root [data-ad-manager-id]:not([style$="left: -10000px !important; top: -1000px !important;"]):not(.adsbygoogle), :root a[href^="https://voluum.prom-xcams.com/"], :root a[href^="https://twinrdsyte.com/"], :root .category-ads:not(html):not(body):not(.post), :root a[href^="https://twinrdsrv.com/"], :root [href="https://snvhost.com/"], :root a[href^="https://trk.nfl-online-streams.club/"], :root a[href^="https://tracking.avapartner.com/"], :root a[href^="https://track.wg-aff.com"], :root a[href^="https://track.ultravpn.com/"], :root a[href^="https://track.afcpatrk.com/"], :root [href="https://t.me/Russia_Vs_Ukraine_War3"], :root a[href^="https://track.adform.net/"], :root a[href^="https://torguard.net/aff.php"] > img, :root .menu-item a[href^="https://go.rmhfrtnd.com"], :root [data-identity="adhesive-ad"], :root a[href^="https://tc.tradetracker.net/"] > img, :root a[href^="https://tatrck.com/"], :root [href^="https://zstacklife.com/"] img, :root a[href^="https://click.candyoffers.com/"], :root a[href^="https://t.aslnk.link/"], :root .container a[href^="https://go.mavrtracktor.com/"], :root a[onmousedown^="this.href='https://paid.outbrain.com/network/redir?"], :root a[href^="https://t.ajump1.com/"], :root a[href^="https://t.adating.link/"], :root a[href^="https://go.trackitalltheway.com/"], :root [href^="https://track.fiverr.com/visit/"] > img, :root a[href^="https://syndication.exoclick.com/"], :root a[href^="https://syndication.dynsrvtbg.com/"], :root div[data-alias="300x250 Ad 1"], :root a[href^="https://syndicate.contentsserved.com/"], :root a[href^="https://svb-analytics.trackerrr.com/"], :root a[onmousedown^="this.href='https://paid.outbrain.com/network/redir?"] + .ob_source, :root a[href^="http://www.iyalc.com/"], :root a[href^="https://claring-loccelkin.com/"], :root a[href^="https://stardomcoit.com/"], :root a[href^="https://track.aftrk5.com/"], :root a[href^="https://slkmis.com/"], :root a[href^="https://myclick-2.com/"], :root a[href^="https://sexynearme.com/"], :root a[href^="https://s.zlinkt.com/"], :root a[href^="https://s.zlinkr.com/"], :root bottomadblock, :root a[href^="https://s.zlinkd.com/"], :root a[href^="https://ad.doubleclick.net/"], :root a[href^="https://static.fleshlight.com/images/banners/"], :root a[href^="https://s.zlink7.com/"], :root a[href^="https://s.ma3ion.com/"], :root a[href^="https://www.privateinternetaccess.com/"] > img, :root a[href^="https://s.gentlefieldpattern.com/"], :root a[href^="https://s.eunow4u.com/"], :root a[href^="https://random-affiliate.atimaze.com/"], :root #downloadAd:not(:empty), :root #kt_player > div[style$="display: block;"][style*="inset: 0px;"], :root a[href^="https://quotationfirearmrevision.com/"], :root a[href^="https://pubads.g.doubleclick.net/"], :root a[href^="https://prf.hn/click/"][href*="/camref:"] > img, :root a[href^="https://www.dating-finder.com/?ai_d="], :root a[href^="https://serve.awmdelivery.com/"], :root a[href^="https://prf.hn/click/"][href*="/adref:"] > img, :root .page-layout a[href^="https://hashcounts.com/"], :root app-ad, :root [href^="https://ap.octopuspop.com/click/"] > img, :root a[href^="https://postback1win.com/"], :root html[lang] > body#body > * > div.cv-xwrapper > div.cvc > div.cv-inner, :root [href^="https://go.mavrtracktor.com/"], :root a[href^="https://a.adtng.com/"], :root a[href^="https://playnano.online/offerwalls/?ref="], :root a[href^="https://mmwebhandler.aff-online.com/"], :root a[href^="https://www.bet365.com/"][href*="affiliate="], :root a[href^="https://pb-track.com/"], :root a[href^="https://pb-front.com/"], :root a[href^="https://paid.outbrain.com/network/redir?"], :root a[href^="https://streamate.com/landing/click/"], :root div[class^="Adstyled__AdWrapper-"], :root a[href^="https://osfultrbriolenai.info/"], :root a[href^="https://upsups.click/"], :root a[href^="https://ndt5.net/"], :root a[href^="https://natour.naughtyamerica.com/track/"], :root a.poly-title[href^="https://www.polybuzz.ai/"], :root a[href^="https://mediaserver.entainpartners.com/renderBanner.do?"], :root [data-ad-name], :root a[href^="https://loboclick.com/"], :root a[href^="https://lead1.pl/"], :root .cta-button[onclick="openUpdateModal()"], :root a[href^="https://landing.brazzersnetwork.com/"], :root a[href^="https://join.bannedsextapes.com/track/"], :root [href^="https://exi8ef83z9.com/"], :root a[href^="https://jaxofuna.com/"], :root a[href^="https://italarizege.xyz/"], :root .category-ad:not(html):not(body):not(.post), :root a[href^="https://s.happyleafmotion.com/"], :root a[href^="https://identicaldrench.com/"], :root #adsquare:not([style^="position: absolute; left: -5000px"]), :root a[href^="https://golinks.work/"], :root a[href^="https://go.xxxjmp.com"], :root [class^="div-gpt-ad"]:not([style^="width: 1px; height: 1px; position: absolute; left: -10000px; top: -"]), :root a[href^="https://zirdough.net/"], :root [class^="tile-picker__CitrusBannerContainer-sc-"], :root a[href^="https://go.xxxiijmp.com"], :root .ad-link:not(.adsbox), :root a[href^="https://go.xtbaffiliates.com/"], :root a[href^="https://go.xlviirdr.com"], :root div[class$="-adlabel"], :root a[href^="https://go.xlviiirdr.com"], :root a[href^="https://go.xlivrdr.com"], :root a[href^="https://ismlks.com/"], :root .flex a[href^="https://tt.culinar9sync.com/"], :root [href^="https://www.mypillow.com/"] > img, :root a[href^="https://go.xlirdr.com"], :root [data-css-class="dfp-inarticle"], :root a[href^="https://go.tmrjmp.com"], :root a[href^="https://go.markets.com/visit/?bta="], :root a[href^="https://billing.purevpn.com/aff.php"] > img, :root a[href^="https://go.hpyrdr.com/"], :root [data-lnguri^="https://s3.amazonaws.com"], :root a[href^="https://lijavaxa.com/"], :root a[href^="https://go.goaserv.com/"], :root a[href^="https://go.etoro.com/"] > img, :root a[href^="https://go.dmzjmp.com"], :root a[href^="https://www.bang.com/?aff="], :root #mgb-container > #mgb, :root a[href^="https://go.admjmp.com"], :root a[href^="https://get.surfshark.net/aff_c?"][href*="&aff_id="] > img, :root a[href^="https://datewhisper.life/"], :root a[href^="https://click.linksynergy.com/fs-bin/"] > img, :root a[href^="https://get-link.xyz/"], :root a[href^="https://www.mrskin.com/account/"], :root a[id][href="https://hamrocsit.com"][rel^="noopener noreferrer"], :root a[href^="https://www.adskeeper.com"], :root #vidcloud-player > #overlay-container, :root a[data-redirect^="https://paid.outbrain.com/network/redir?"], :root [href^="https://clicks.affstrack.com/"] > img, :root a[href^="https://engine.phn.doublepimp.com/"], :root a[href^="https://dl-protect.net/"], :root a[href*=".foxqck.com/"], :root a[href^="https://ctosrd.com/"], :root a[href^="https://clixtrac.com/"], :root a[href^="https://clicks.pipaffiliates.com/"], :root #ad_footer:not([style^="position: absolute; left: -5000px"]), :root app-advertisement, :root a[href^="https://getmatchedlocally.com/"], :root a[href^="https://clickins.slixa.com/"], :root a[href^="https://combodef.com/"], :root a[href^="https://click.hoolig.app/"], :root a[href^="https://track.totalav.com/"], :root a[href^="https://ctrdwm.com/"], :root img[src^="https://images.purevpnaffiliates.com"], :root a[href^="https://porntubemate.com/"], :root a[href^="https://clickadilla.com/"], :root a[href^="https://click.dtiserv2.com/"], :root a[href^="https://www.adxsrve.com/"], :root a[href^="https://click.Ggpickaff.com/"], :root a[href^="https://go.awdeliverynet.com/"], :root a[href^="https://go.xlvirdr.com"], :root a[href^="https://cam4com.go2cloud.org/"], :root a[onclick^="window.location.replace('https://random-affiliate.atimaze.com/"], :root a[href^="https://bongacams2.com/track?"], :root a[href^="https://t.ajrkm1.com/"], :root #main-content a[href^="https://hub.buzzaffiliates.com/"], :root a[href^="https://bongacams10.com/track?"], :root [href*="passtechusa.com"], :root a[href^="https://bngpt.com/"], :root a[href^="//hoodingluster.com/"], :root a[href^="https://black77854.com/"], :root a[href^="https://rixofa.com/"], :root a[href^="https://best-experience-cool.com/"], :root [data-taboola-options], :root a[href^="https://believessway.com/"], :root a[href^="https://Click.ggpickaff.com/"], :root a[href^="https://banners.livepartners.com/"], :root a[href^="http://revolvemockerycopper.com/"], :root a[href^="https://awptjmp.com/"], :root a[href^="https://join.sexworld3d.com/track/"], :root a[href^="https://track.cam4tracking.com/"], :root a[href^="https://aweptjmp.com/"], :root a[href^="https://ausoafab.net/"], :root #tabVideo > .rmedia, :root a[href^="https://aj1070.online/"], :root a[href^="https://ads.planetwin365affiliate.com/"], :root a[href^="https://ads.leovegas.com/"], :root a[href^="https://a.medfoodhome.com/"], :root .nya-slot[style], :root a[href^="https://a.bestcontentweb.top/"], :root a[href^="https://adultfriendfinder.com/go/"], :root a[href^="https://a.bestcontentoperation.top/"], :root a[href^="https://a2.adform.net/"], :root a[href^="https://a.candyai.love/"], :root .banner-img > .pbl, :root [data-m-ad-id], :root a[href^="https://a-ads.com/"], :root [data-testid^="section-AdRowBillboard"], :root .ad-placeholder:not(#filter_ads_by_classname):not(#detect_ad_empire):not(#detect):not(.adsbox), :root broadstreet-zone-container, :root a[href^="https://ak.psaltauw.net/"], :root a[href^="https://1winpb.com/"], :root [href^="https://wsup.ai/"], :root a[href^="https://123-stream.org/"], :root a[href^="https://in.rabbtrk.com/"], :root a[href^="http://www.h4trck.com/"], :root [href^="https://a.acebet.com/api/click?"], :root #video_player ~ div[id] div[style^="position:fixed;inset:0px;z-index:"], :root a[href^="http://www.friendlyduck.com/AF_"], :root .btn-primary[onclick="showVerification()"], :root a[href^="http://partners.etoro.com/"], :root [href="https://chaturbate.jjgirls.com/"] > img, :root body div#notificationPopup.notificationPopupBlock, :root a[href^="http://cam4com.go2cloud.org/aff_c?"], :root a[href^="https://ads.betfair.com/redirect.aspx?"], :root #leader_ad:not(:empty), :root amp-ad-custom, :root [href^="http://referrer.website/"], :root a[href^="http://trk.globwo.online/"], :root .home a[href^="https://s.zline0.com/"], :root a[href^="https://prf.hn/click/"][href*="/creativeref:"] > img, :root a[href*="&maxads="], :root a[href^="https://1betandgonow.com/"], :root a[href^="http://www.adultempire.com/unlimited/promo?"][href*="&partner_id="], :root a-ad, :root a[href^="https://offhandpump.com/"], :root a[href^="http://stickingrepute.com/"], :root #slashboxes > .deals-rail, :root [href^="http://mypillow.com/"] > img, :root a[href^="http://bongacams.com/track?"], :root .fp-ui > a[href][target="_blank"][style^="position: absolute; inset: 0px;"], :root a[href^="//startgaming.net/tienda/" i], :root a[href^="https://a.medfoodsafety.com/"], :root a[href^="//go.eabids.com/"], :root a[href^=" https://www.friendlyduck.com/AF_"], :root [data-cl-spot-id], :root a[href*="/jump/next.php?r="], :root a[href^="https://chaturbate.com/in/?"], :root div[style^="z-index: 999999; background-image: url(\"data:image/gif;base64,"][style$="position: absolute;"], :root [href^="https://affiliate.fastcomet.com/"] > img, :root #banner728x90:not([style^="position: absolute; left: -5000px"]), :root div[id^="lazyad-"], :root a[href^="http://com-1.pro/"], :root [href^="https://www.profitablegatecpm.com/"], :root a[href*=".cfm?domain="][href*="&fp="], :root #vstr ~ #overlay, :root [id^="section-ad-banner"], :root a[href^="https://go.bushheel.com/"], :root a[href^="https://ctjdwm.com/"], :root body > div.mw[role="main"] > .mc, :root a[href^="https://camfapr.com/landing/click/"], :root div[data-ad-wrapper], :root .gnt_em_vp_c[data-g-s="vp_dk"], :root [href="//sexcams.plus/"], :root a[href*="/go.php?a_aid="], :root [id^="google_ads_iframe_"], :root [id^="ad_slider"], :root html#html[sti][vic][lang] > body#allbody, :root [href^="https://www.onclickperformance.com/"], :root a[href^="https://www.goldenfrog.com/vyprvpn?offer_id="][href*="&aff_id="], :root a[href^="https://wmctjd.com/"], :root a[href*="//jjgirls.com/sex/Chaturbate"], :root [id^="ad-wrap-"], :root a[href^="http://sarcasmadvisor.com/"], :root .ad-slot:not(.adsbox):not(.adsbygoogle), :root [href^="https://www.restoro.com/"], :root [href^="https://www.targetingpartner.com/"], :root .close-btn2[onclick="closeAd2()"], :root a[href^="https://join.virtuallust3d.com/"], :root .section-subheader > .section-hotel-prices-header, :root [href^="https://www.hostg.xyz/"] > img, :root a[href^="http://adultfriendfinder.com/go/"], :root a[href^="https://fastestvpn.com/lifetime-special-deal?a_aid="], :root a[href^="https://tour.mrskin.com/"], :root a[href^="https://s.zlink3.com/"], :root a[href^="http://sneakyadministration.com/"], :root .wrapper a[rel~="sponsored"][href^="https://"][href*=".com/"][href*="?key="], :root [href^="https://www.brighteonstore.com/products/"] img, :root citrus-ad-wrapper, :root a[href^="https://go.grinsbest.com/"], :root [href^="https://www.avantlink.com/click.php"] img, :root html.canvas > body.wp-singular + div[popover="manual"], :root #app a[href^="https://s.smartfloralab.com/"], :root a[href^="https://t.acam.link/"], :root a[href^="https://go.strpjmp.com/"], :root [href^="https://url.totaladblock.com/"], :root div[id^="ad-position-"], :root a[href^="https://www.toprevenuegate.com/"], :root a[href^="https://bc.game/"], :root a[href^="https://bngprm.com/"], :root [href^="https://shiftnetwork.infusionsoft.com/go/"] > img, :root a[href^="https://trk.softonixs.xyz/"], :root [href^="https://wct.link/click?"], :root [href^="//look.utndln.com/offer"], :root div[data-adunit], :root app-large-ad, :root [href^="https://turtlebids.irauctions.com/"] img, :root a[href^="https://iqbroker.com/"][href*="?aff="], :root .p-post-ad:not(html):not(body), :root #vplayer ~ img[id][onclick], :root [href^="https://rpwmct.com/"], :root a[href^="https://go.cmtaffiliates.com/"], :root [href^="https://mylead.global/stl/"] > img, :root [data-testid="adBanner-wrapper"], :root [href^="https://optimizedelite.com/"] > img, :root body > .main-wrapper > .main-content > .intro > #checkbox-window, :root [data-uri^="https://s3.amazonaws.com"], :root [href^="https://mypatriotsupply.com/"] > img, :root a[href^="https://go.rmishe.com/"], :root [href^="https://ilovemyfreedoms.com/landing-"], :root a[href^="https://go.xxxijmp.com"], :root [href^="https://istlnkcl.com/"], :root a[href^="https://go.nordvpn.net/aff"] > img, :root #tongkatlol ~ script[src^="/shrinke/js/"] ~ .main-content-box + .content-box > div[id][style^="position: fixed; display: block; width: 100%;"], :root .\[\&_\.gdprAdTransparencyCogWheelButton\]\:\!pjra-z-\[5\], :root [href^="http://clicks.totemcash.com/"], :root a[href^="https://ad.zanox.com/ppc/"] > img, :root [class~="mailpoet_form_popup_overlay"], :root a[href^="https://www.brazzersnetwork.com/landing/"], :root a[href^="https://explore-site.com/"], :root .AdBody:not(body), :root [href^="https://glersakr.com/"], :root a[href^="https://tm-offers.gamingadult.com/"], :root [href^="https://charmingdatings.life/"], :root [data-id^="div-gpt-ad"], :root a[href^="https://tracker.loropartners.com/"], :root [href^="https://awbbjmp.com/"], :root .post-template-default a[href^="https://www.ourdreamersai13.com/"], :root [href^="http://www.mypillow.com/"] > img, :root a[href^="https://join.virtualtaboo.com/track/"], :root [id^="ad_sky"], :root [name^="google_ads_iframe"], :root [href^="https://go.xlrdr.com"], :root [href*="uselnk.com/"], :root a[href^="https://s.cant3am.com/"], :root .nav-item[href^="https://candyai.gg/"], :root [data-testid^="taboola-"], :root #teaser3[style^="width: 100%;height:0;text-align: center;display: scroll;position:fixed;"], :root a[href*=".adglare.net/"], :root a[href^="https://track.1234sd123.com/"], :root zeus-ad, :root [data-testid="prism-ad-wrapper"], :root [href^="https://antiagingbed.com/discount/"] > img, :root a[href*=".adsrv.eacdn.com/"], :root #teaser1[style^="width:autopx;"], :root [href^="https://www.cloudways.com/en/?id"], :root #modal[doskip][prclck], :root a[href^="https://helmethomicidal.com/"], :root iframe.lazyloaded[data-src^="https://rcm-fe.amazon-adsystem.com/"], :root [data-shutterstock-state], :root sellwild-widget, :root a[href^="https://bodelen.com/"], :root a[href*=".g2afse.com/"], :root a[href^="https://go.hpyjmp.com"], :root iframe[scrolling="no"][sandbox*="allow-popups allow-modals"][style^="width: 100%; height: 100%; border: none;"], :root [href^="https://mystore.com/"] > img, :root html[lang] > body.startnew > div#sections > section#section_uname, :root span[data-ez-ph-id], :root [href^="https://track.aftrk1.com/"], :root html[lang] > body:not([style]) > div.captchaBody, :root #adheader:not([style^="position: absolute; left: -5000px"]), :root div[id^="adngin-"], :root [data-rc-widget], :root a[href^="https://stellarcashflow.net/trck/"], :root [data-mobile-ad-id], :root [href^="https://join.playboyplus.com/track/"], :root html > #bw-cf-root, :root [href^="https://go.smljmp.com/"], :root a[href^="https://gamingadlt.com/?offer="], :root a[href^="https://go.bbrdbr.com"], :root a[href^="https://fc.lc/ref/"], :root body.user-clicked[style="cursor: auto;"] > #root > .app-container, :root a[href^="https://pb-imc.com/"], :root a[href^="https://www8.smartadserver.com/"], :root topadblock, :root a[href^="//s.zlinkd.com/"], :root a[href^="https://adclick.g.doubleclick.net/"], :root [data-freestar-ad][id], :root body > .cf-page-wrap, :root [data-dynamic-ads], :root [data-desktop-ad-id], :root body > #rcOverlay > #rcCard, :root [data-d-ad-id], :root [href^="https://track.wg-aff.com/click"], :root a[href^="https://go.rmhfrtnd.com"], :root [data-asg-ins], :root [data-block-type="ad"], :root [onclick*="content.ad/"], :root [href^="https://go.rdrjmp.com/"], :root a[href^="https://snowdayonline.xyz/"], :root a[href^="https://join.dreamsexworld.com/"], :root a[href^="http://join.brokestraightboys.com/track/"], :root div[id^="div-ads-"], :root [href^="https://rapidgator.net/article/premium/ref/"], :root a[href^="https://track.aftrk3.com/"], :root [href^="https://join3.bannedsextapes.com"], :root [href^="https://join.girlsoutwest.com/"], :root html > body.hold-transition.theme-primary.bg-img[style^="background-image"][style*="wallpaperaccess.com"][style*="background-repeat"][style*="background-size"], :root AMP-AD, :root [data-ad-cls], :root .ad-box:not(#ad-banner):not(:empty), :root body > .wrapper > .card-box > #step-1, :root [data-ez-name], :root a[style="width:100%;height:100%;z-index:10000000000000000;position:absolute;top:0;left:0;"], :root .ob_container .item-container-obpd, :root #ads_top:not(a), :root a[href^="https://go.mnaspm.com/"], :root a[href^="https://service.bv-aff-trx.com/"], :root .ad_slot:not(.text-ad), :root #st-ami + div[id][class*=" "], :root a[href^="https://6-partner.com/"], :root [class^="s2nPlayer"], :root a[href^="https://traffdaq.com/"], :root [data-testid="ad_testID"], :root [href^="https://ad.admitad.com/"], :root [href^="https://mypillow.com/"] > img, :root [data-testid="commercial-label-taboola"], :root a[href^="http://tc.tradetracker.net/"] > img, :root [class^="amp-ad-"], :root .ad_unit:not(.text-ad, .adsbox), :root [href="https://clickaine.com"], :root #playerOverlay[style="position:absolute; z-index:3"], :root a[href^="https://www.liquidfire.mobi/"], :root .grid > .container > #aside-promotion, :root DFP-AD, :root #hero + div.marquee-wrap + section#games + section#features + #download, :root #ads-banner:not([style^="position: absolute; left: -5000px"]), :root AD-SLOT, :root a[href^="https://www.googleadservices.com/pagead/aclk?"] > img, :root body > .security-container[style="opacity: 1; transform: translateY(0px);"], :root a[href^="https://a.bestcontentfood.top/"], :root #kt_player > a[target="_blank"], :root [href^="https://zone.gotrackier.com/"], :root .ad-area:not(.text-ad), :root a[href^="https://ab.advertiserurl.com/aff/"], :root #adSpecial:not(:empty), :root a[data-oburl^="https://paid.outbrain.com/network/redir?"], :root .sidebar-ad:not(.adsbygoogle), :root a[href^="https://s.zlinkn.com/"], :root a[href^="https://go.xxxvjmp.com/"], :root .ads_container:not(.text-ad), :root [class^="adDisplay-module"], :root a[href^="https://t.ajrkm3.com/"], :root in-page-message[doskip], :root [href^="https://aads.com/campaigns/"], :root a[href^="https://juicyads.in/"], :root #ad_728:not([style^="position: absolute; left: -5000px"]), :root div[id^="apn_native_ad_slot_"], :root .adhesion:not(body), :root body > div.captcha-container > div.captcha-card, :root ad-shield-ads, :root a[href^="https://hot-growngames.life/"], :root .ad_box:not(.text-ad), :root [href^="https://wap4dollar.com/ad/nonadult/serve.php"], :root [href="https://jdrucker.com/gold"] > img, :root .fp-player > div[style="position: absolute; inset: 0px; overflow: hidden; z-index: 160; background: transparent; display: block;"], :root .ad-wrap:not(#google_ads_iframe_checktag), :root a[href^="https://www.friendlyduck.com/AF_"], :root html[lang="tr"] #aa-wp + .fixed-footer .footer-ad-container, :root [href^="https://ad1.adfarm1.adition.com/"], :root #teaser3[style^="width:autopx;"], :root a[href^="https://gml-grp.com/"], :root a[href^="https://activate-game.com/"], :root .ob_dual_right > .ob_ads_header ~ .odb_div, :root a[href^="https://wittered-mainging.com/"], :root div[id][style^="position: fixed; inset: 0px; z-index: 2147483647; background: black"][style*="opacity: 0.01"], :root #teaser3[style="width: 100%;text-align: center;display: scroll;position:fixed;bottom: 0;margin: 0 auto;z-index: 103;"], :root html[lang="tr"] > body.has-footer-ad.has-pageskin-desktop a.pageskin-click-left, :root [data-revive-zoneid], :root a[href^="https://go.skinstrip.net"][href*="?campaignId="], :root figure.movie-detail-banner div[style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 999; cursor: pointer;"], :root #teaser2[style^="width:autopx;"], :root a[href^="https://losingoldfry.com/"], :root #player div[style$="cursor: pointer; position: absolute; width: 100%; height: 100%; padding: 1rem; z-index: 2147483647;"], :root div[style="position: fixed; inset: 0px; z-index: 2147483647; pointer-events: auto;"], :root .scroll-fixable.rail-right > .deals-rail, :root div[id^="adrotate_widgets-"], :root .Ad-Container:not(.adsbygoogle) { display: none !important; }</style></head>
+<body data-state="starting" data-bios="set" data-disc="set" data-runtime="ready" data-lights="down" data-chrome="shown" data-capture="na" data-drag="" data-picture="none" data-subtitle="off" data-cards="ready" data-sound="on" data-crisp="off" data-picmode="smooth" data-fs="off">
+
+<!-- The room: the first screen, as tall as the window. The controllers lie on the floor below it, then the credits. -->
+<div class="room" id="room">
+<header class="marquee">
+  <h1 class="wordmark"><img src="fiveplay-logo.png" alt="FivePlay" style="width:26px;height:26px;border-radius:6px;"><span class="wm">FIVEPLAY <span class="wm-too">· GTA SAN ANDREAS</span></span></h1>
+  <div class="fp-header-actions">
+    <button type="button" class="fp-hud-btn" onclick="document.getElementById('btn-mute')?.click()">Audio</button>
+    <button type="button" class="fp-hud-btn" onclick="document.getElementById('btn-wide')?.click()">16:9 / 4:3</button>
+    <button type="button" class="fp-hud-btn" onclick="document.getElementById('btn-state')?.click()">Save State</button>
+    <button type="button" class="fp-hud-btn" onclick="const el=document.getElementById('screen')||document.documentElement; if(document.fullscreenElement){document.exitFullscreen();}else{el.requestFullscreen().catch(()=&gt;{});}">Fullscreen</button>
+    <a class="fp-hud-btn" href="/">Launcher</a>
+    <button type="button" class="btn-quiet" id="about-btn" aria-haspopup="dialog" style="display:none">Info</button>
+  </div>
+</header>
+
+<main class="theatre" id="theatre">
+  <div class="stage-box" id="stage-box">
+  <!-- An old CRT television around the screen, drawn as a wireframe like the console (1080 × 952 units, the
+       screen 1000 × 750 at 40, 64): cabinet, the tube's surround, and under it the speaker grille, a blank plate,
+       the power button and its light, the channel dial and the volume knob. Not in fullscreen or on phones. -->
+  <div class="tv" aria-hidden="true">
+    <svg class="tv-art" viewBox="0 0 1080 952" focusable="false">
+      <path class="tv-top" d="M24 26 L48 2 H1032 L1056 26 Z"></path>
+      <rect class="tv-face" x="1" y="24" width="1078" height="910" rx="32"></rect>
+      <rect class="tv-tube" x="24" y="48" width="1032" height="782" rx="46"></rect>
+      <path class="tv-grille" d="M76 862 H420 M76 872 H420 M76 882 H420 M76 892 H420 M76 902 H420"></path>
+      <rect class="tv-plate" x="480" y="870" width="110" height="24" rx="4"></rect>
+      <rect class="tv-key" x="640" y="866" width="40" height="32" rx="6"></rect>
+      <circle class="tv-led" cx="708" cy="882" r="4.5"></circle>
+      <circle class="tv-knob" cx="850" cy="882" r="34"></circle>
+      <circle class="tv-knob-in" cx="850" cy="882" r="24"></circle>
+      <path class="tv-tick" d="M823.1 908.9 L818.9 913.1 M814.4 895.3 L808.8 897.4 M812.1 879.3 L806.1 878.9 M816.6 863.8 L811.4 860.9 M827.2 851.6 L823.6 846.8 M841.9 844.9 L840.6 839.0 M858.1 844.9 L859.4 839.0 M872.8 851.6 L876.4 846.8 M883.4 863.8 L888.6 860.9 M887.9 879.3 L893.9 878.9 M885.6 895.3 L891.2 897.4 M876.9 908.9 L881.1 913.1"></path>
+      <path class="tv-mark" d="M850 882 L850 862"></path>
+      <circle class="tv-knob" cx="970" cy="882" r="26"></circle>
+      <path class="tv-mark" d="M970 882 L984 868"></path>
+      <rect class="tv-foot" x="100" y="933" width="110" height="18" rx="4"></rect>
+      <rect class="tv-foot" x="870" y="933" width="110" height="18" rx="4"></rect>
+    </svg>
+  </div>
+    <div class="screen" id="screen" tabindex="0" role="application" aria-label="PS2 screen. While it runs and this has focus, the keyboard controls the PS2. Escape releases it.">
+      <canvas id="canvas" width="1320" height="865"></canvas>
+      
+    </div>
+
+    <section class="slate" id="slate" aria-labelledby="slate-title">
+      <div class="slate-inner swap" id="slate-inner">
+        <h2 id="slate-title" tabindex="-1">Starting the PS2…</h2>
+        <p class="body meta" id="slate-body"><span class="name">gtasa.iso</span><span class="sep"> · </span><span class="num">1</span>&nbsp;<span class="unit">s</span></p>
+        <pre class="excerpt" id="slate-excerpt" hidden=""></pre>
+        <div class="actions" id="slate-actions" hidden="">
+          <button type="button" class="btn-primary" id="slate-primary" hidden=""><svg class="icon" id="slate-primary-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-play"></use></svg><span id="slate-primary-label">▶ ZAGRAJ W GTA SAN ANDREAS</span><kbd class="cap-enter" id="slate-primary-cap" aria-hidden="true" hidden="">Enter</kbd></button>
+          <span class="aside" id="slate-aside" hidden=""></span>
+          <button type="button" class="btn-quiet" id="slate-library" aria-haspopup="dialog" hidden="">Disc library…</button>
+          <button type="button" class="btn-quiet" id="slate-disc" hidden="">Choose a disc…</button>
+          <button type="button" class="btn-quiet" id="slate-alt" hidden="">Use another BIOS…</button>
+          <button type="button" class="btn-quiet" id="slate-remove" hidden="">Remove the disc</button>
+          <button type="button" class="btn-quiet" id="slate-openlog" hidden="">Open the log</button>
+          <button type="button" class="btn-quiet" id="slate-copy" hidden=""><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-copy"></use></svg><span id="slate-copy-label">Copy details</span></button>
+        </div>
+        <p class="error" id="slate-error" hidden=""></p>
+        <details class="dev" id="slate-dev" hidden="">
+          <summary><svg class="icon caret" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-caret-up"></use></svg>Details for developers</summary>
+          <dl class="checks" id="dev-checks"></dl>
+          <pre class="code">Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp</pre>
+          <div class="cmd">
+            <pre class="code" id="dev-cmd">python3 tools/wasm/serve.py</pre>
+            <button type="button" class="btn-quiet" id="dev-copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-copy"></use></svg><span id="dev-copy-label">Copy</span></button>
+          </div>
+        </details>
+        <div class="fine" id="slate-fine"></div>
+        <div class="fp-controls-hint"><div><strong>Sterowanie:</strong> Strzałki / WASD</div><div><strong>Akcja / Gaz:</strong> X / Z / Enter</div><div><strong>Menu / Pauza:</strong> Enter / Esc</div><div><strong>Kontroler:</strong> Pad PS/Xbox działa automatycznie</div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sill" id="sill">
+    <div class="capture" id="capture-box">
+      <span class="load-line" id="load-line"></span>
+      <span class="capture-text" id="capture-text" hidden="">Keys go to the PS2</span>
+      <button type="button" class="capture-btn" id="capture" hidden="">Click the screen to play</button>
+    </div>
+    <p class="subtitle" id="subtitle" role="status"></p>
+    <div class="meter">
+      <p class="readout" id="readout"><span class="r-dash" id="r-dash">—</span><span class="r-speed" id="r-speed-wrap" hidden=""><span class="num w4" id="r-speed">0%</span><span class="unit">&nbsp;speed</span></span> <span class="r-rest" id="r-rest" hidden=""><span class="num w4" id="r-vps">0</span><span class="unit">&nbsp;VPS</span> <span class="num w2" id="r-fps">0</span><span class="unit">&nbsp;FPS</span><span class="r-threads" id="r-threads" hidden=""></span></span><span class="vh" id="r-frame"></span></p>
+      <span class="tally" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- The controls are the PS2's front, drawn as a wireframe after the real one, and a TV remote under its
+       tray (UI-SPEC.md §16). Each part is a button laid over the drawing. -->
+  <div class="transport" id="transport" role="group" aria-label="Controls">
+    <div class="ps2bar t-left live" id="ps2bar">
+      <svg class="ps2bar-art" viewBox="0 0 1000 120" aria-hidden="true" focusable="false">
+        <!-- the top, seen just above the front edge -->
+        <path class="w-face w-top" d="M16 2 H984 L999 18 H1 Z"></path>
+        <!-- the front and its grooves -->
+        <rect class="w-face" x="1" y="18" width="998" height="100" rx="3"></rect>
+        <path class="w-groove" d="M5 40 H995 M5 62 H995 M5 84 H995 M5 106 H995"></path>
+        <!-- memory card slots 1 and 2 -->
+        <text class="w-num" x="115" y="35">1</text>
+        <rect class="w-hole" x="40" y="44" width="150" height="14" rx="2"></rect>
+        <text class="w-print" x="115" y="54">MEMORY CARD</text>
+        <text class="w-num" x="315" y="35">2</text>
+        <rect class="w-hole" x="240" y="44" width="150" height="14" rx="2"></rect>
+        <text class="w-print" x="315" y="54">MEMORY CARD</text>
+        <!-- controller ports 1 and 2 -->
+        <path class="w-mark" d="M108 68 l7 5 l7 -5 M308 68 l7 5 l7 -5"></path>
+        <rect class="w-hole" x="50" y="86" width="130" height="18" rx="7"></rect>
+        <rect class="w-hole" x="250" y="86" width="130" height="18" rx="7"></rect>
+        <g class="w-pins">
+          <circle cx="66" cy="95" r="1.8"></circle><circle cx="73" cy="95" r="1.8"></circle><circle cx="80" cy="95" r="1.8"></circle>
+          <circle cx="108" cy="95" r="1.8"></circle><circle cx="115" cy="95" r="1.8"></circle><circle cx="122" cy="95" r="1.8"></circle>
+          <circle cx="150" cy="95" r="1.8"></circle><circle cx="157" cy="95" r="1.8"></circle><circle cx="164" cy="95" r="1.8"></circle>
+          <circle cx="266" cy="95" r="1.8"></circle><circle cx="273" cy="95" r="1.8"></circle><circle cx="280" cy="95" r="1.8"></circle>
+          <circle cx="308" cy="95" r="1.8"></circle><circle cx="315" cy="95" r="1.8"></circle><circle cx="322" cy="95" r="1.8"></circle>
+          <circle cx="350" cy="95" r="1.8"></circle><circle cx="357" cy="95" r="1.8"></circle><circle cx="364" cy="95" r="1.8"></circle>
+        </g>
+        <!-- the model plate -->
+        <rect class="w-plate" x="412" y="44" width="92" height="14" rx="2"></rect>
+        <!-- the disc tray -->
+        <rect class="w-tray" x="524" y="40" width="380" height="44" rx="2"></rect>
+        <path class="w-groove" d="M528 62 H900"></path>
+        <!-- reset and eject -->
+        <rect class="w-key" x="928" y="34" width="44" height="34" rx="4"></rect>
+        <path class="w-icon" d="M950 43 v7 M944.6 46.2 a7.5 7.5 0 1 0 10.8 0"></path>
+        <rect class="w-key" x="928" y="78" width="44" height="34" rx="4"></rect>
+        <path class="w-icon" d="M942 101 h16 M950 87 l8 8 h-16 z"></path>
+      </svg>
+      <div class="bar-slot" id="bar-slot-1"><button type="button" class="bios-btn card-btn empty" aria-expanded="false" id="card-btn-1" popovertarget="card-menu-1" aria-controls="card-menu-1" aria-label="Memory card 1: empty" data-label="Card 1 · empty">
+      <span class="mc" aria-hidden="true"><span class="mc-card"><span class="mc-print">8MB MEMORY CARD</span><span class="mc-grip"></span></span></span>
+      <span class="mc-name" aria-hidden="true"><span class="mc-num">1</span> · <span class="mc-label"></span></span>
+      <svg class="icon card-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-sim-card"></use></svg><span class="card-dot" aria-hidden="true"></span><span class="bios-btn-name card-label" aria-hidden="true"><span class="card-pre">Card </span><span class="card-num">1</span><span class="card-rest"> · empty</span></span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-caret-up"></use></svg>
+      <span class="tip" aria-hidden="true">Card 1 · empty</span>
+    </button></div>
+      <div class="bar-slot" id="bar-slot-2"><button type="button" class="bios-btn card-btn empty" aria-expanded="false" id="card-btn-2" popovertarget="card-menu-2" aria-controls="card-menu-2" aria-label="Memory card 2: empty" data-label="Card 2 · empty">
+      <span class="mc" aria-hidden="true"><span class="mc-card"><span class="mc-print">8MB MEMORY CARD</span><span class="mc-grip"></span></span></span>
+      <span class="mc-name" aria-hidden="true"><span class="mc-num">2</span> · <span class="mc-label"></span></span>
+      <svg class="icon card-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-sim-card"></use></svg><span class="card-dot" aria-hidden="true"></span><span class="bios-btn-name card-label" aria-hidden="true"><span class="card-pre">Card </span><span class="card-num">2</span><span class="card-rest"> · empty</span></span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-caret-up"></use></svg>
+      <span class="tip" aria-hidden="true">Card 2 · empty</span>
+    </button></div>
+      <!-- Controller ports: a plug in each port something plays on, its cable down to its controller. Pressing one
+           pulls the plug out or pushes it back in. -->
+      <button type="button" class="bar-hot bar-port" id="port-1" data-port="1" aria-pressed="true" aria-label="Controller port 1, Player 1: Keyboard" data-plugged="true"><span class="plug" aria-hidden="true"></span><span class="plug-boot" aria-hidden="true"></span><span class="tip" aria-hidden="true">Player 1 · Keyboard · Unplug</span></button>
+      <button type="button" class="bar-hot bar-port" id="port-2" data-port="2" aria-pressed="false" aria-label="Controller port 2, Player 2: nothing plugged in" data-plugged="false"><span class="plug" aria-hidden="true"></span><span class="plug-boot" aria-hidden="true"></span><span class="tip" aria-hidden="true">Player 2 · Plug in</span></button>
+      <button type="button" class="bar-hot bar-plate bios-btn" id="bios-btn" popovertarget="bios-menu" aria-controls="bios-menu" aria-expanded="false">
+        <span class="vh">BIOS: </span><span class="bios-btn-name" id="bios-btn-name">bios</span>
+      </button>
+      <button type="button" class="bar-hot bar-tray bios-btn disc-btn" id="disc-btn" popovertarget="disc-menu" aria-controls="disc-menu" aria-expanded="false">
+        <span class="vh">Disc: </span><span class="bios-btn-name" id="disc-btn-name">Grand Theft Auto - San Andreas</span>
+      </button>
+      <button type="button" class="bar-hot bar-tray bar-tray-empty" id="tray-library" aria-haspopup="dialog" aria-label="Disc library" data-pick="false">
+        <span class="bar-tray-hint" aria-hidden="true">Insert a disc</span>
+      </button>
+      <span class="bar-led" aria-hidden="true"></span>
+      <button type="button" class="bar-hot bar-reset" id="btn-stop" aria-label="Stop">
+        <span class="tip" aria-hidden="true">Stop</span>
+      </button>
+      <button type="button" class="bar-hot bar-eject" id="btn-eject" aria-haspopup="dialog" aria-label="Eject: disc library">
+        <span class="tip" aria-hidden="true">Disc library</span>
+      </button>
+    </div>
+    <!-- The remote of the first mockup, turned on its side: IR window, the volume rocker over MUTE and WIDE,
+         PICTURE over MENU, CLOCK (Underclock) over INFO, REC above them when shown. The controls (keys, players)
+         open from the console's ports. -->
+    <div class="remote t-right" id="remote" role="group" aria-label="Remote">
+      <span class="rm-ir" aria-hidden="true"></span>
+      <button type="button" class="rm-btn rm-round rm-mute" id="remote-mute" aria-pressed="false" aria-keyshortcuts="M" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(-1.75 0)"><path d="M6 9 h4 l4 -4 v14 l-4 -4 h-4 z" fill="currentColor"></path><path d="M16.5 9 l5 6 M21.5 9 l-5 6" fill="none" stroke="currentColor" stroke-width="1.4"></path></g></svg></button>
+      <span class="rm-cap rm-cap-mute" aria-hidden="true">MUTE</span>
+      <button type="button" class="rm-btn rm-round rm-wide" id="btn-fs" aria-keyshortcuts="Alt+Enter"><span class="vh" id="btn-fs-label">Fullscreen</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="7" width="12" height="10" fill="none" stroke="currentColor" stroke-width="1.6"></rect></svg><svg class="vh" aria-hidden="true" focusable="false"><use id="btn-fs-icon" href="icons.svg?v=11b55d97e8ea#i-corners-out"></use></svg><span class="vh" id="btn-fs-tip"></span></button>
+      <span class="rm-cap rm-cap-wide" aria-hidden="true">WIDE</span>
+      <span class="rm-rocker" aria-hidden="true"></span>
+      <button type="button" class="rm-btn rm-vol rm-vol-down" id="remote-vol-down" aria-label="Volume down">−</button>
+      <button type="button" class="rm-btn rm-vol rm-vol-up" id="remote-vol-up" aria-label="Volume up">+</button>
+      <span class="rm-cap rm-cap-vol" aria-hidden="true">VOL</span>
+      <button type="button" class="rm-btn rm-pill rm-picture" id="btn-crisp" aria-label="Picture: Smooth">PICTURE</button>
+      <button type="button" class="rm-btn rm-pill rm-menu" id="btn-gfx" popovertarget="gfx-menu" aria-controls="gfx-menu" aria-expanded="false" aria-label="Graphics, GPU renderer">MENU</button>
+      <button type="button" class="rm-btn rm-small rm-state" id="btn-state" popovertarget="state-menu" aria-controls="state-menu" aria-expanded="false" aria-keyshortcuts="F1 F3" aria-label="Save states">STATE</button>
+      <button type="button" class="rm-btn rm-small rm-clock" id="btn-ee" popovertarget="ee-menu" aria-controls="ee-menu" aria-expanded="false" aria-label="Underclock, off">CLOCK</button>
+      <button type="button" class="rm-btn rm-small rm-info" id="btn-log" aria-expanded="false" aria-controls="log-drawer" aria-keyshortcuts="`" aria-label="Log">INFO</button>
+      <button type="button" class="rm-btn rm-small rm-rec" id="btn-rec" aria-expanded="false" aria-controls="rec-drawer" aria-label="Recorder" hidden=""><span class="rm-dot" aria-hidden="true"></span>REC</button>
+      <!-- The sound menu stays for the M shortcut's state and its fine print; the remote sets the volume. -->
+      <button type="button" class="rm-btn" id="btn-sound" popovertarget="sound-menu" aria-controls="sound-menu" aria-expanded="false" aria-label="Sound, 100 percent" hidden=""><svg class="icon" aria-hidden="true" focusable="false"><use id="btn-sound-icon" href="icons.svg?v=fiveplay5#i-speaker-high"></use></svg></button>
+    </div>
+  </div>
+
+  <section class="drawer keys" id="keys-drawer" aria-labelledby="keys-title" hidden="">
+    <h2 class="vh" id="keys-title">Keys</h2>
+    <!-- Opened from a controller port: who plays there. -->
+    <div class="port-pick" id="port-pick" role="group" aria-labelledby="port-pick-title">
+      <p class="lbl" id="port-pick-title">Player 1 plays with</p>
+      <div class="port-pick-list" id="port-pick-list"></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Controls">
+      <button type="button" class="tab" role="tab" id="tab-keyboard" aria-controls="panel-keyboard" aria-selected="true">Keyboard</button>
+      <button type="button" class="tab" role="tab" id="tab-gamepad" aria-controls="panel-gamepad" aria-selected="false" tabindex="-1">Gamepad</button>
+    </div>
+    <div role="tabpanel" id="panel-keyboard" aria-labelledby="tab-keyboard">
+    <fieldset class="players" id="kb-players">
+      <legend class="lbl">The keyboard plays as</legend>
+      <label class="check"><input type="radio" name="kb-player" value="1" checked=""><span>Player 1</span></label>
+      <label class="check"><input type="radio" name="kb-player" value="2"><span>Player 2</span></label>
+    </fieldset>
+    <div class="pad">
+      <div class="pad-l">
+        <div class="shoulder">
+          <span class="bind"><span class="lbl">L2</span><kbd data-key="1" data-input="L2">1</kbd></span>
+          <span class="bind"><span class="lbl">L1</span><kbd data-key="Q" data-code="KeyQ" data-input="L1">Q</kbd></span>
+        </div>
+        <div class="dpad" role="group" aria-label="D-pad">
+          <kbd class="d-up" data-key="Up" data-input="Up"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-arrow-up"></use></svg><span class="vh">Up arrow</span></kbd>
+          <kbd class="d-left" data-key="Left" data-input="Left"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-arrow-left"></use></svg><span class="vh">Left arrow</span></kbd>
+          <kbd class="d-right" data-key="Right" data-input="Right"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-arrow-right"></use></svg><span class="vh">Right arrow</span></kbd>
+          <kbd class="d-down" data-key="Down" data-input="Down"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-arrow-down"></use></svg><span class="vh">Down arrow</span></kbd>
+        </div>
+      </div>
+      <div class="pad-m">
+        <div class="sys">
+          <span class="bind col"><span class="lbl">Select</span><kbd data-key="Backspace" data-input="Select">Bksp</kbd></span>
+          <span class="bind col"><span class="lbl">Start</span><kbd data-key="Return" data-input="Start">Enter</kbd></span>
+        </div>
+        <div class="notes">
+          <p>In the system menus <svg class="glyph-inline" role="img" aria-label="Cross"><use href="icons.svg?v=11b55d97e8ea#i-cross"></use></svg> confirms and <svg class="glyph-inline" role="img" aria-label="Triangle"><use href="icons.svg?v=11b55d97e8ea#i-triangle"></use></svg> goes back (<svg class="glyph-inline" role="img" aria-label="Circle"><use href="icons.svg?v=11b55d97e8ea#i-circle"></use></svg> confirms on Japanese consoles).</p>
+          <p>While the PS2 runs, keys you press light up here.</p>
+        </div>
+      </div>
+      <div class="pad-r">
+        <div class="shoulder">
+          <span class="bind"><span class="lbl">R1</span><kbd data-key="E" data-code="KeyE" data-input="R1">E</kbd></span>
+          <span class="bind"><span class="lbl">R2</span><kbd data-key="3" data-input="R2">3</kbd></span>
+        </div>
+        <div class="face" role="group" aria-label="Face buttons">
+          <span class="bind f-top"><svg class="glyph" role="img" aria-label="Triangle"><use href="icons.svg?v=11b55d97e8ea#i-triangle"></use></svg><kbd data-key="I" data-code="KeyI" data-input="Triangle">I</kbd></span>
+          <span class="bind f-left"><svg class="glyph" role="img" aria-label="Square"><use href="icons.svg?v=11b55d97e8ea#i-square"></use></svg><kbd data-key="J" data-code="KeyJ" data-input="Square">J</kbd></span>
+          <span class="bind f-right"><svg class="glyph" role="img" aria-label="Circle"><use href="icons.svg?v=11b55d97e8ea#i-circle"></use></svg><kbd data-key="L" data-code="KeyL" data-input="Circle">L</kbd></span>
+          <span class="bind f-bottom"><svg class="glyph" role="img" aria-label="Cross"><use href="icons.svg?v=11b55d97e8ea#i-cross"></use></svg><kbd data-key="K" data-code="KeyK" data-input="Cross">K</kbd></span>
+        </div>
+      </div>
+    </div>
+    <div class="sticks">
+      <div class="stick-side">
+        <span class="bind"><span class="lbl">Left stick</span><kbd data-key="W" data-code="KeyW" data-input="LUp">W</kbd><kbd data-key="A" data-code="KeyA" data-input="LLeft">A</kbd><kbd data-key="S" data-code="KeyS" data-input="LDown">S</kbd><kbd data-key="D" data-code="KeyD" data-input="LRight">D</kbd></span>
+        <span class="bind"><span class="lbl">L3</span><kbd data-key="2" data-input="L3">2</kbd></span>
+      </div>
+      <div class="stick-side">
+        <span class="bind"><span class="lbl">R3</span><kbd data-key="4" data-input="R3">4</kbd></span>
+        <span class="bind"><span class="lbl">Right stick</span><kbd data-key="T" data-code="KeyT" data-input="RUp">T</kbd><kbd data-key="F" data-code="KeyF" data-input="RLeft">F</kbd><kbd data-key="G" data-code="KeyG" data-input="RDown">G</kbd><kbd data-key="H" data-code="KeyH" data-input="RRight">H</kbd></span>
+      </div>
+    </div>
+    </div>
+    <div role="tabpanel" id="panel-gamepad" aria-labelledby="tab-gamepad" hidden="">
+      <p class="gp-empty" id="gp-empty">Press a button on your gamepad to connect it.</p>
+      <p class="gp-taps" id="gp-taps" hidden="">This browser can miss quick taps. To catch every tap, open <code>about:config</code>, set <code>dom.gamepad.non_standard_events.enabled</code> to true, and reload this page.</p>
+      <div class="gp-list" id="gp-list"></div>
+      <div class="gp-actions" id="gp-actions" hidden="">
+        <button type="button" class="btn-quiet" id="gp-swap">Swap players</button>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <p class="shortcuts"><span class="shortcut"><kbd>?</kbd> Keys</span><span class="vh">, </span><span class="shortcut"><kbd data-code="Backquote">`</kbd> Log</span><span class="vh">, </span><span class="shortcut"><kbd>M</kbd> Mute</span><span class="vh">, </span><span class="shortcut"><kbd>F1</kbd> Save state</span><span class="vh">, </span><span class="shortcut"><kbd>F3</kbd> Load the newest</span><span class="vh">, </span><span class="shortcut"><kbd>Alt</kbd><span class="vh">+</span><kbd>Enter</kbd> Fullscreen</span><span class="vh">, </span><span class="shortcut"><kbd>Esc</kbd> Release the keyboard</span></p>
+      <label class="check"><input type="checkbox" id="keep-chrome"><span>Keep controls visible</span></label>
+      <button type="button" class="btn-icon" id="keys-close" aria-label="Close Keys"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-x"></use></svg></button>
+    </div>
+  </section>
+
+  <template id="gp-template">
+    <section class="gp">
+      <div class="gp-head">
+        <h3 class="gp-name"></h3>
+        <fieldset class="players">
+          <legend class="vh"></legend>
+          <label class="check"><input type="radio" value="1"><span>Player 1</span></label>
+          <label class="check"><input type="radio" value="2"><span>Player 2</span></label>
+        </fieldset>
+        <span class="gp-unused" hidden="">Not plugged in.</span>
+      </div>
+      <div class="gp-map" hidden="">
+        <p class="gp-map-note"></p>
+        <div class="gp-map-idle">
+          <button type="button" class="btn-quiet gp-map-start">Map controls</button>
+          <button type="button" class="btn-quiet gp-map-clear" hidden="">Clear mapping</button>
+        </div>
+        <div class="gp-map-run" hidden="">
+          <p class="gp-map-step"></p>
+          <p class="gp-map-prompt" role="status"></p>
+          <div class="gp-map-actions">
+            <button type="button" class="btn-quiet gp-map-skip">Skip</button>
+            <button type="button" class="btn-quiet gp-map-back">Back</button>
+            <button type="button" class="btn-quiet gp-map-cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="pad gp-view" aria-hidden="true">
+        <div class="pad-l">
+          <div class="shoulder">
+            <span class="bind"><span class="cap" data-input="L2">L2</span></span>
+            <span class="bind"><span class="cap" data-input="L1">L1</span></span>
+          </div>
+          <div class="dpad">
+            <span class="cap d-up" data-input="Up"><svg class="icon" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-up"></use></svg></span>
+            <span class="cap d-left" data-input="Left"><svg class="icon" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-left"></use></svg></span>
+            <span class="cap d-right" data-input="Right"><svg class="icon" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-right"></use></svg></span>
+            <span class="cap d-down" data-input="Down"><svg class="icon" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-down"></use></svg></span>
+          </div>
+        </div>
+        <div class="pad-m">
+          <div class="sys">
+            <span class="bind col"><span class="lbl">Select</span><span class="cap" data-input="Select"></span></span>
+            <span class="bind col"><span class="lbl">Analog</span><span class="cap" data-input="Analog"></span></span>
+            <span class="bind col"><span class="lbl">Start</span><span class="cap" data-input="Start"></span></span>
+          </div>
+        </div>
+        <div class="pad-r">
+          <div class="shoulder">
+            <span class="bind"><span class="cap" data-input="R1">R1</span></span>
+            <span class="bind"><span class="cap" data-input="R2">R2</span></span>
+          </div>
+          <div class="face">
+            <span class="cap f-top" data-input="Triangle"><svg class="glyph"><use href="icons.svg?v=11b55d97e8ea#i-triangle"></use></svg></span>
+            <span class="cap f-left" data-input="Square"><svg class="glyph"><use href="icons.svg?v=11b55d97e8ea#i-square"></use></svg></span>
+            <span class="cap f-right" data-input="Circle"><svg class="glyph"><use href="icons.svg?v=11b55d97e8ea#i-circle"></use></svg></span>
+            <span class="cap f-bottom" data-input="Cross"><svg class="glyph"><use href="icons.svg?v=11b55d97e8ea#i-cross"></use></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="sticks gp-sticks" aria-hidden="true">
+        <div class="stick-side">
+          <span class="bind"><span class="lbl">Left stick</span><span class="stick" data-stick="L"><span class="stick-dot"></span></span></span>
+          <span class="bind"><span class="lbl">L3</span><span class="cap" data-input="L3"></span></span>
+        </div>
+        <div class="stick-side">
+          <span class="bind"><span class="lbl">R3</span><span class="cap" data-input="R3"></span></span>
+          <span class="bind"><span class="lbl">Right stick</span><span class="stick" data-stick="R"><span class="stick-dot"></span></span></span>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <section class="drawer log" id="log-drawer" aria-labelledby="log-title" hidden="">
+    <div class="log-head">
+      <h2 id="log-title">Log</h2>
+      <span class="log-count" id="log-count"><span class="num">193</span> lines</span>
+      <span class="grow"></span>
+      <button type="button" class="btn-quiet" id="log-latest" hidden=""><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-line-down"></use></svg>Jump to latest</button>
+      <button type="button" class="btn-quiet" id="log-copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-copy"></use></svg><span id="log-copy-label">Copy</span></button>
+      <button type="button" class="btn-quiet" id="log-clear"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-trash"></use></svg>Clear</button>
+      <button type="button" class="btn-icon" id="log-close" aria-label="Close Log"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-x"></use></svg></button>
+    </div>
+    <div class="log-frame">
+      <p class="log-empty" id="log-empty" hidden="">No output yet.</p>
+      <div class="log-body" id="log" role="log" aria-live="off" aria-labelledby="log-title" tabindex="0"></div>
+    </div>
+  </section>
+
+  <section class="drawer rec" id="rec-drawer" aria-labelledby="rec-title" hidden="">
+    <div class="log-head">
+      <h2 id="rec-title">Recorder</h2>
+      <span class="log-count" id="rec-status"></span>
+      <span class="grow"></span>
+      <button type="button" class="btn-quiet" id="state-save" disabled=""><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-camera"></use></svg><span id="state-save-label">Save state</span></button>
+      <button type="button" class="btn-quiet" id="state-load" disabled=""><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-folder-open"></use></svg><span id="state-load-label">Load state…</span></button>
+      <button type="button" class="btn-quiet" id="state-reload" disabled=""><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-clock-counter-clockwise"></use></svg><span id="state-reload-label">Reload state</span></button>
+      <button type="button" class="btn-quiet" id="rec-toggle"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-record"></use></svg><span id="rec-toggle-label">Record</span></button>
+      <button type="button" class="btn-quiet" id="rec-copy" disabled=""><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-copy"></use></svg><span id="rec-copy-label">Copy</span></button>
+      <button type="button" class="btn-quiet" id="rec-download" disabled=""><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-download-simple"></use></svg>Download</button>
+      <button type="button" class="btn-icon" id="rec-close" aria-label="Close Recorder"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-x"></use></svg></button>
+    </div>
+    <div class="rec-frame">
+      <p class="log-empty" id="rec-empty">Record while you play, then stop: every vsync's speed and thread load show here, ready to crop, copy or download.</p>
+      <canvas class="rec-chart" id="rec-chart" role="img" aria-label="No recording yet" hidden=""></canvas>
+      <div class="rec-crop" id="rec-crop" hidden="">
+        <label class="rec-range"><span>From</span><input type="range" id="rec-from" min="0" max="0" value="0" step="1"></label>
+        <label class="rec-range"><span>To</span><input type="range" id="rec-to" min="0" max="0" value="0" step="1"></label>
+      </div>
+      <p class="rec-summary" id="rec-summary"></p>
+    </div>
+  </section>
+
+  <template id="card-template">
+    <button type="button" class="bios-btn card-btn empty" aria-expanded="false">
+      <span class="mc" aria-hidden="true"><span class="mc-card"><span class="mc-print">8MB MEMORY CARD</span><span class="mc-grip"></span></span></span>
+      <span class="mc-name" aria-hidden="true"><span class="mc-num">1</span> · <span class="mc-label"></span></span>
+      <svg class="icon card-icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-sim-card"></use></svg><span class="card-dot" aria-hidden="true"></span><span class="bios-btn-name card-label" aria-hidden="true"><span class="card-pre">Card </span><span class="card-num">1</span><span class="card-rest"> · empty</span></span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-caret-up"></use></svg>
+      <span class="tip" aria-hidden="true"></span>
+    </button>
+    <div class="menu card-menu" popover="" role="group">
+      <div class="card-view" data-view="plugged">
+        <p class="menu-file"><span class="menu-name"></span><span class="menu-where"></span></p>
+        <div class="menu-items">
+          <button type="button" class="menu-item" data-act="unplug"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-eject"></use></svg>Unplug</button>
+          <button type="button" class="menu-item" data-act="rename"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-pencil-simple"></use></svg>Rename…</button>
+          <button type="button" class="menu-item" data-act="copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-download-simple"></use></svg>Save a copy to disk…</button>
+          <p class="menu-reason" hidden=""></p>
+        </div>
+      </div>
+      <div class="card-view" data-view="picker" hidden="">
+        <p class="menu-file"><span class="menu-where"></span></p>
+        <div class="menu-items">
+          <div class="card-list"></div>
+          <button type="button" class="menu-item" data-act="new"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-plus"></use></svg>New card…</button>
+          <button type="button" class="menu-item" data-act="open"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-folder-open"></use></svg>Open a card file…</button>
+          <p class="menu-reason" hidden=""></p>
+        </div>
+      </div>
+      <div class="card-view" data-view="more" hidden="">
+        <p class="menu-file"><span class="menu-name"></span><span class="menu-where"></span></p>
+        <div class="menu-items">
+          <button type="button" class="menu-item" data-act="more-rename"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-pencil-simple"></use></svg>Rename…</button>
+          <button type="button" class="menu-item" data-act="more-copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-download-simple"></use></svg>Save a copy to disk…</button>
+          <button type="button" class="menu-item" data-act="more-delete"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-trash"></use></svg><span class="label">Delete</span></button>
+          <p class="menu-reason" hidden=""></p>
+          <button type="button" class="menu-item" data-act="more-back"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-left"></use></svg>Back to the cards</button>
+        </div>
+      </div>
+      <form class="card-view" data-view="name" novalidate="" hidden="">
+        <p class="menu-file"><span class="menu-where card-form-title"></span></p>
+        <div class="card-form">
+          <label class="sound-label">Name</label>
+          <input type="text" class="card-name" autocomplete="off" spellcheck="false">
+          <div class="menu-confirm-actions">
+            <button type="submit" class="btn-quiet" data-act="name-ok">Create</button>
+            <button type="button" class="btn-quiet" data-act="name-cancel">Cancel</button>
+          </div>
+        </div>
+      </form>
+      <div class="card-view menu-confirm" data-view="confirm" role="group" hidden="">
+        <p></p>
+        <div class="menu-confirm-actions">
+          <button type="button" class="btn-quiet" data-act="keep">Keep</button>
+          <button type="button" class="btn-quiet" data-act="copy-first">Save a copy first…</button>
+          <button type="button" class="btn-quiet card-delete-yes" data-act="delete-yes">Delete</button>
+        </div>
+      </div>
+      <p class="card-error" hidden=""></p>
+    </div>
+  </template>
+
+  <div class="menu card-menu" popover="" role="group" id="card-menu-1" aria-label="Memory card 1">
+      <div class="card-view" data-view="plugged">
+        <p class="menu-file"><span class="menu-name"></span><span class="menu-where"></span></p>
+        <div class="menu-items">
+          <button type="button" class="menu-item" data-act="unplug"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-eject"></use></svg>Unplug</button>
+          <button type="button" class="menu-item" data-act="rename"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-pencil-simple"></use></svg>Rename…</button>
+          <button type="button" class="menu-item" data-act="copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-download-simple"></use></svg>Save a copy to disk…</button>
+          <p class="menu-reason" hidden="" id="card-1-plug-reason"></p>
+        </div>
+      </div>
+      <div class="card-view" data-view="picker" hidden="">
+        <p class="menu-file"><span class="menu-where"></span></p>
+        <div class="menu-items">
+          <div class="card-list"></div>
+          <button type="button" class="menu-item" data-act="new"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-plus"></use></svg>New card…</button>
+          <button type="button" class="menu-item" data-act="open"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-folder-open"></use></svg>Open a card file…</button>
+          <p class="menu-reason" hidden="" id="card-1-pick-reason"></p>
+        </div>
+      </div>
+      <div class="card-view" data-view="more" hidden="">
+        <p class="menu-file"><span class="menu-name"></span><span class="menu-where"></span></p>
+        <div class="menu-items">
+          <button type="button" class="menu-item" data-act="more-rename"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-pencil-simple"></use></svg>Rename…</button>
+          <button type="button" class="menu-item" data-act="more-copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-download-simple"></use></svg>Save a copy to disk…</button>
+          <button type="button" class="menu-item" data-act="more-delete"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-trash"></use></svg><span class="label">Delete</span></button>
+          <p class="menu-reason" hidden="" id="card-1-more-reason"></p>
+          <button type="button" class="menu-item" data-act="more-back"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-left"></use></svg>Back to the cards</button>
+        </div>
+      </div>
+      <form class="card-view" data-view="name" novalidate="" hidden="">
+        <p class="menu-file"><span class="menu-where card-form-title"></span></p>
+        <div class="card-form">
+          <label class="sound-label" for="card-1-name">Name</label>
+          <input type="text" class="card-name" autocomplete="off" spellcheck="false" id="card-1-name" maxlength="32" aria-describedby="card-1-error">
+          <div class="menu-confirm-actions">
+            <button type="submit" class="btn-quiet" data-act="name-ok">Create</button>
+            <button type="button" class="btn-quiet" data-act="name-cancel">Cancel</button>
+          </div>
+        </div>
+      </form>
+      <div class="card-view menu-confirm" data-view="confirm" role="group" hidden="" aria-labelledby="card-1-confirm-q">
+        <p id="card-1-confirm-q"></p>
+        <div class="menu-confirm-actions">
+          <button type="button" class="btn-quiet" data-act="keep">Keep</button>
+          <button type="button" class="btn-quiet" data-act="copy-first">Save a copy first…</button>
+          <button type="button" class="btn-quiet card-delete-yes" data-act="delete-yes">Delete</button>
+        </div>
+      </div>
+      <p class="card-error" hidden="" id="card-1-error"></p>
+    </div><div class="menu card-menu" popover="" role="group" id="card-menu-2" aria-label="Memory card 2">
+      <div class="card-view" data-view="plugged">
+        <p class="menu-file"><span class="menu-name"></span><span class="menu-where"></span></p>
+        <div class="menu-items">
+          <button type="button" class="menu-item" data-act="unplug"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-eject"></use></svg>Unplug</button>
+          <button type="button" class="menu-item" data-act="rename"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-pencil-simple"></use></svg>Rename…</button>
+          <button type="button" class="menu-item" data-act="copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-download-simple"></use></svg>Save a copy to disk…</button>
+          <p class="menu-reason" hidden="" id="card-2-plug-reason"></p>
+        </div>
+      </div>
+      <div class="card-view" data-view="picker" hidden="">
+        <p class="menu-file"><span class="menu-where"></span></p>
+        <div class="menu-items">
+          <div class="card-list"></div>
+          <button type="button" class="menu-item" data-act="new"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-plus"></use></svg>New card…</button>
+          <button type="button" class="menu-item" data-act="open"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-folder-open"></use></svg>Open a card file…</button>
+          <p class="menu-reason" hidden="" id="card-2-pick-reason"></p>
+        </div>
+      </div>
+      <div class="card-view" data-view="more" hidden="">
+        <p class="menu-file"><span class="menu-name"></span><span class="menu-where"></span></p>
+        <div class="menu-items">
+          <button type="button" class="menu-item" data-act="more-rename"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-pencil-simple"></use></svg>Rename…</button>
+          <button type="button" class="menu-item" data-act="more-copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-download-simple"></use></svg>Save a copy to disk…</button>
+          <button type="button" class="menu-item" data-act="more-delete"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-trash"></use></svg><span class="label">Delete</span></button>
+          <p class="menu-reason" hidden="" id="card-2-more-reason"></p>
+          <button type="button" class="menu-item" data-act="more-back"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-left"></use></svg>Back to the cards</button>
+        </div>
+      </div>
+      <form class="card-view" data-view="name" novalidate="" hidden="">
+        <p class="menu-file"><span class="menu-where card-form-title"></span></p>
+        <div class="card-form">
+          <label class="sound-label" for="card-2-name">Name</label>
+          <input type="text" class="card-name" autocomplete="off" spellcheck="false" id="card-2-name" maxlength="32" aria-describedby="card-2-error">
+          <div class="menu-confirm-actions">
+            <button type="submit" class="btn-quiet" data-act="name-ok">Create</button>
+            <button type="button" class="btn-quiet" data-act="name-cancel">Cancel</button>
+          </div>
+        </div>
+      </form>
+      <div class="card-view menu-confirm" data-view="confirm" role="group" hidden="" aria-labelledby="card-2-confirm-q">
+        <p id="card-2-confirm-q"></p>
+        <div class="menu-confirm-actions">
+          <button type="button" class="btn-quiet" data-act="keep">Keep</button>
+          <button type="button" class="btn-quiet" data-act="copy-first">Save a copy first…</button>
+          <button type="button" class="btn-quiet card-delete-yes" data-act="delete-yes">Delete</button>
+        </div>
+      </div>
+      <p class="card-error" hidden="" id="card-2-error"></p>
+    </div><div class="menu" id="disc-menu" popover="" role="group" aria-label="Disc">
+    <p class="menu-file"><span class="menu-name" id="disc-menu-name">gtasa.iso</span><span class="menu-where" id="disc-menu-where"><span class="num">4.5</span>&nbsp;<span class="unit">GB</span><span class="sep"> · </span>Loaded from ?disc=, not saved</span></p>
+    <div class="menu-items">
+      <button type="button" class="menu-item" id="disc-menu-library" aria-haspopup="dialog" aria-disabled="true" aria-describedby="disc-menu-reason"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-disc"></use></svg>Disc library…</button>
+      <button type="button" class="menu-item" id="disc-menu-choose" aria-disabled="true" aria-describedby="disc-menu-reason"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-folder-open"></use></svg>Choose another disc…</button>
+      <button type="button" class="menu-item" id="disc-menu-remove" aria-disabled="true" aria-describedby="disc-menu-reason"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-x"></use></svg>Remove the disc</button>
+      <p class="menu-reason" id="disc-menu-reason">The disc can change once the PS2 runs.</p>
+    </div>
+  </div>
+
+  <div class="menu sound-menu" id="sound-menu" popover="" role="group" aria-label="Sound">
+    <div class="sound-volume">
+      <label class="sound-label" for="sound-volume">Volume</label>
+      <input type="range" class="sound-range" id="sound-volume" min="0" max="100" step="5" value="100" aria-valuetext="100 percent" style="--fill: 100%;">
+      <span class="sound-value" id="sound-value" aria-hidden="true">100%</span>
+    </div>
+    <div class="menu-items">
+      <button type="button" class="menu-item" id="sound-mute" aria-pressed="false" aria-keyshortcuts="M"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-speaker-x"></use></svg>Mute<kbd class="cap-key" aria-hidden="true">M</kbd></button>
+      <p class="menu-reason" id="sound-note" hidden=""></p>
+    </div>
+  </div>
+
+  <div class="menu gfx-menu" id="gfx-menu" popover="" role="group" aria-label="Graphics">
+    <p class="menu-file"><span class="menu-where">Now</span><span class="gfx-mode" id="gfx-mode">GPU renderer</span><span class="menu-where" id="gfx-why" hidden=""></span></p>
+    <fieldset class="gfx-choice">
+      <legend class="sound-label">Renderer</legend>
+      <label class="gfx-option"><input type="radio" name="gfx-choice" value="auto" checked=""><span>Auto<span class="gfx-hint">GPU when it works, software otherwise</span></span></label>
+      <label class="gfx-option"><input type="radio" name="gfx-choice" value="gpu"><span>GPU<span class="gfx-hint">PCSX2’s hardware renderer on WebGPU</span></span></label>
+      <label class="gfx-option"><input type="radio" name="gfx-choice" value="sw"><span>Software<span class="gfx-hint">No WebGPU: drawn by the CPU on a 2D canvas</span></span></label>
+      <p class="menu-reason" id="gfx-applies">Remembered in this browser. A change applies after a reload.</p>
+    </fieldset>
+    <fieldset class="gfx-choice" aria-describedby="gfx-scale-note">
+      <legend class="sound-label">Resolution</legend>
+      <label class="gfx-option"><input type="radio" name="gfx-scale" value="1" checked=""><span>Native<span class="gfx-hint">As the PS2 draws it</span></span></label>
+      <label class="gfx-option"><input type="radio" name="gfx-scale" value="2"><span>2×<span class="gfx-hint">Twice the lines; needs a stronger GPU</span></span></label>
+      <p class="menu-reason" id="gfx-scale-note">Remembered in this browser. Applies at once.</p>
+    </fieldset>
+    <fieldset class="gfx-choice" aria-describedby="gfx-picture-note">
+      <legend class="sound-label">Picture</legend>
+      <label class="gfx-option"><input type="radio" name="gfx-picture" value="smooth" checked=""><span>Smooth<span class="gfx-hint">Soft edges</span></span></label>
+      <label class="gfx-option"><input type="radio" name="gfx-picture" value="crisp"><span>Crisp<span class="gfx-hint">Hard pixels</span></span></label>
+      <label class="gfx-option"><input type="radio" name="gfx-picture" value="crt"><span>CRT<span class="gfx-hint">Curved tube, scanlines</span></span></label>
+      <label class="gfx-option"><input type="radio" name="gfx-picture" value="crt2"><span>CRT 2<span class="gfx-hint">The same with glow and trails</span></span></label>
+      <p class="menu-reason" id="gfx-picture-note">Remembered in this browser. Applies at once.</p>
+    </fieldset>
+    <div class="menu-items">
+      <button type="button" class="menu-item" id="gfx-check"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-graphics-card"></use></svg>Check WebGPU</button>
+      <div class="gfx-result" id="gfx-result" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="menu gfx-menu" id="ee-menu" popover="" role="group" aria-label="Underclock">
+    <p class="menu-file"><span class="menu-where">This game</span><span class="gfx-mode" id="ee-game">Grand Theft Auto - San Andreas</span></p>
+    <fieldset class="gfx-choice" id="ee-choice" aria-describedby="ee-reason">
+      <legend class="sound-label">Underclock the PS2’s processor</legend>
+      <label class="gfx-option"><input type="radio" name="ee-rate" value="0" checked=""><span>Off<span class="gfx-hint">Full speed, as on a PS2</span></span></label>
+      <label class="gfx-option"><input type="radio" name="ee-rate" value="-1"><span>Light<span class="gfx-hint">75 %</span></span></label>
+      <label class="gfx-option"><input type="radio" name="ee-rate" value="-2"><span>Medium<span class="gfx-hint">60 %</span></span></label>
+      <label class="gfx-option"><input type="radio" name="ee-rate" value="-3"><span>Strong<span class="gfx-hint">50 %</span></span></label>
+      <p class="menu-reason" id="ee-reason">Remembered for this game. Some games run in slow motion or glitch underclocked.</p>
+    </fieldset>
+  </div>
+
+  <div class="menu gfx-menu state-menu" id="state-menu" popover="" role="group" aria-label="Save states">
+    <div class="state-view" data-view="list">
+      <p class="menu-file"><span class="menu-where">This game</span><span class="gfx-mode" id="state-game">Grand Theft Auto - San Andreas</span></p>
+      <div class="menu-items">
+        <button type="button" class="menu-item" id="state-new" aria-keyshortcuts="F1" aria-disabled="true" aria-describedby="state-reason"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-camera"></use></svg><span class="label" id="state-new-label">Save state</span><kbd class="cap-key" aria-hidden="true">F1</kbd></button>
+        <div class="state-list" id="state-list" role="group" aria-label="States of this game"></div>
+        <p class="state-none" id="state-none" hidden="">No states for this game yet.</p>
+        <button type="button" class="menu-item" id="state-open" aria-disabled="true" aria-describedby="state-reason"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-folder-open"></use></svg>Open a state file…</button>
+        <p class="menu-reason" id="state-reason">Start a game to save its state.</p>
+      </div>
+    </div>
+    <div class="state-view" data-view="more" hidden="">
+      <p class="menu-file"><span class="menu-name" id="state-more-name"></span><span class="menu-where" id="state-more-where"></span></p>
+      <div class="menu-items">
+        <button type="button" class="menu-item" id="state-copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-download-simple"></use></svg>Save a copy to disk…</button>
+        <button type="button" class="menu-item" id="state-delete"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-trash"></use></svg>Delete</button>
+        <button type="button" class="menu-item" id="state-back"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-left"></use></svg>Back to the states</button>
+      </div>
+    </div>
+    <p class="card-error" id="state-error" role="alert" hidden=""></p>
+  </div>
+
+  <div class="menu" id="bios-menu" popover="" role="group" aria-label="BIOS">
+    <p class="menu-file"><span class="menu-name" id="menu-name">bios.bin</span><span class="menu-where" id="menu-where"><span class="num">4</span>&nbsp;<span class="unit">MB</span><span class="sep"> · </span>Loaded from ?bios=, not saved</span></p>
+    <div class="menu-items" id="menu-items">
+      <button type="button" class="menu-item" id="menu-choose" aria-disabled="true" aria-describedby="menu-reason"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-folder-open"></use></svg>Choose another file…</button>
+      <button type="button" class="menu-item" id="menu-forget" aria-disabled="true" aria-describedby="menu-reason"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-trash"></use></svg>Forget this BIOS</button>
+      <p class="menu-reason" id="menu-reason">Stop the PS2 to change the BIOS.</p>
+    </div>
+    <div class="menu-confirm" id="menu-confirm" role="group" aria-labelledby="menu-confirm-q" hidden="">
+      <p id="menu-confirm-q">Forget it? You’ll need the file to boot again.</p>
+      <div class="menu-confirm-actions">
+        <button type="button" class="btn-quiet" id="menu-forget-yes">Forget</button>
+        <button type="button" class="btn-quiet" id="menu-keep">Keep</button>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- The controllers on the floor under the console (UI-SPEC.md §17), one per port, each plugged in by a cable
+     while something plays as its player. app.js builds them from pad-template. -->
+<section class="pads" id="pads" aria-labelledby="pads-title">
+  <h2 class="lbl pads-title" id="pads-title">Controllers</h2>
+  <div class="pads-row" id="pads-row"><section class="pad-unit" id="pad-1" aria-labelledby="pad-1-title" data-plugged="true">
+    <div class="pad-art">
+      <svg class="pad-svg" viewBox="0 0 600 310" aria-hidden="true" focusable="false">
+        <!-- the shoulder buttons' lines out to their labels (L2 and R2 are behind L1 and R1) -->
+        <path class="p-lead" d="M162.7 56.5 L124 30 H92 M153.8 75.7 L120 74 H92 M 437.3 56.5 L 476 30 H 508 M 446.2 75.7 L 480 74 H 508"></path>
+        <text class="p-name p-name-l" x="44" y="34">L2</text>
+        <text class="p-name p-name-l" x="44" y="78">L1</text>
+        <text class="p-name" x="556" y="78">R1</text>
+        <text class="p-name" x="556" y="34">R2</text>
+        <!-- The controller, after a real one seen from above (in its own units, 725 wide, scaled into the frame).
+             Back to front: L2 and R2 behind L1 and R1; the grips; the bridge; the round wings and the sticks' round
+             housings as one outline (drawn wide, then filled over, so only its outer edge shows); then what is on
+             top. -->
+        <g transform="translate(68 4) scale(0.64)">
+          <path class="p-sh" d="M146 88 C146 81 152 77 166 77 H202 C216 77 222 81 222 88 Z"></path>
+          <path class="p-sh" d="M 579 88 C 579 81 573 77 559 77 H 523 C 509 77 503 81 503 88 Z"></path>
+          <path class="p-sh" d="M129 150 L130.5 136 L136.5 98 Q137.5 88.5 146 88 C165 85 203 85 222 88 Q230.5 88.5 232.5 98 L239.5 136 L241 150 Z"></path>
+          <path class="p-sh" d="M 596 150 L 594.5 136 L 588.5 98 Q 587.5 88.5 579 88 C 560 85 522 85 503 88 Q 494.5 88.5 492.5 98 L 485.5 136 L 484 150 Z"></path>
+          <path class="p-part" d="M150 217 L86 217 L56 385 C56 425 85 452 118 452 C135 452 148 446 160 436 L222 360 L236 330 L200 260 Z"></path>
+          <path class="p-part" d="M 575 217 L 639 217 L 669 385 C 669 425 640 452 607 452 C 590 452 577 446 565 436 L 503 360 L 489 330 L 525 260 Z"></path>
+          <rect class="p-part" x="230" y="137" width="265" height="190"></rect>
+          <g class="p-shell"><circle cx="182.5" cy="217" r="96"></circle><circle cx="542.5" cy="217" r="96"></circle><circle cx="271" cy="305" r="65"></circle><circle cx="454" cy="305" r="65"></circle></g>
+          <g class="p-body"><circle cx="182.5" cy="217" r="96"></circle><circle cx="542.5" cy="217" r="96"></circle><circle cx="271" cy="305" r="65"></circle><circle cx="454" cy="305" r="65"></circle></g>
+          <path class="p-line" d="M330 313 H395"></path>
+          <!-- where the cable comes out -->
+          <rect class="p-relief" x="354" y="121" width="17" height="18" rx="3"></rect>
+          <!-- the D-pad's and the face buttons' plates -->
+          <g class="p-shell"><rect x="156" y="143" width="52" height="148" rx="8"></rect><rect x="109" y="191" width="148" height="52" rx="8"></rect><rect x="516.5" y="143" width="52" height="148" rx="8"></rect><rect x="469.5" y="191" width="147" height="52" rx="8"></rect></g>
+          <g class="p-plate"><rect x="156" y="143" width="52" height="148" rx="8"></rect><rect x="109" y="191" width="148" height="52" rx="8"></rect><rect x="516.5" y="143" width="52" height="148" rx="8"></rect><rect x="469.5" y="191" width="147" height="52" rx="8"></rect></g>
+          <!-- the D-pad: four keys pointing in; the face buttons -->
+          <path class="p-key" d="M166 167 H199 V193 L182.5 207 L166 193 Z M166 267 H199 V241 L182.5 227 L166 241 Z M133 200 V233 H159 L173 216.5 L159 200 Z M232 200 V233 H206 L192 216.5 L206 200 Z"></path>
+          <circle class="p-key" cx="542.5" cy="169" r="19.5"></circle>
+          <circle class="p-key" cx="494.5" cy="217" r="19.5"></circle>
+          <circle class="p-key" cx="590.5" cy="217" r="19.5"></circle>
+          <circle class="p-key" cx="542.5" cy="265" r="19.5"></circle>
+          <!-- Select, Start and Analog -->
+          <rect class="p-key" x="293" y="211" width="27" height="13" rx="1.5"></rect>
+          <path class="p-key" d="M404 209 L430 217.5 L404 226 Z"></path>
+          <rect class="p-key" x="340.5" y="265" width="44" height="18" rx="2"></rect>
+          <!-- the sticks, which follow a gamepad's -->
+          <circle class="p-stick" data-stick="L" cx="271" cy="305" r="43"></circle>
+          <circle class="p-stick" data-stick="R" cx="454" cy="305" r="43"></circle>
+        </g>
+      </svg>
+      <div class="pad-spots"><button type="button" class="pad-spot lead" aria-label="L2: 1" style="--x: 70; --y: 30; --w: 40; --h: 22;"><kbd data-input="L2" data-key="1">1</kbd></button><button type="button" class="pad-spot lead" aria-label="L1: Q" style="--x: 70; --y: 74; --w: 40; --h: 22;"><kbd data-input="L1" data-key="Q" data-code="KeyQ">Q</kbd></button><button type="button" class="pad-spot" aria-label="D-pad up: Up arrow" style="--x: 184.8; --y: 123.7; --w: 22; --h: 26;"><kbd data-input="Up" data-key="Up"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-arrow-up"></use></svg><span class="vh">Up arrow</span></kbd></button><button type="button" class="pad-spot" aria-label="D-pad left: Left arrow" style="--x: 165.9; --y: 142.6; --w: 26; --h: 22;"><kbd data-input="Left" data-key="Left"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-arrow-left"></use></svg><span class="vh">Left arrow</span></kbd></button><button type="button" class="pad-spot" aria-label="D-pad right: Right arrow" style="--x: 203.7; --y: 142.6; --w: 26; --h: 22;"><kbd data-input="Right" data-key="Right"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-arrow-right"></use></svg><span class="vh">Right arrow</span></kbd></button><button type="button" class="pad-spot" aria-label="D-pad down: Down arrow" style="--x: 184.8; --y: 161.4; --w: 22; --h: 26;"><kbd data-input="Down" data-key="Down"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=fiveplay5#i-arrow-down"></use></svg><span class="vh">Down arrow</span></kbd></button><button type="button" class="pad-spot" aria-label="Select: Backspace" style="--x: 264.2; --y: 143.2; --w: 26; --h: 14;"><kbd data-input="Select" data-key="Backspace">Bksp</kbd></button><button type="button" class="pad-spot" aria-label="Start: Enter" style="--x: 333; --y: 143.2; --w: 26; --h: 14;"><kbd data-input="Start" data-key="Return">Enter</kbd></button><button type="button" class="pad-spot unbound" aria-label="Analog: no key" style="--x: 300; --y: 179.4; --w: 30; --h: 14;"><kbd data-input="Analog" data-key=""></kbd></button><button type="button" class="pad-spot" aria-label="Left stick up: W" style="--x: 241.4; --y: 164.6; --w: 16; --h: 14;"><kbd data-input="LUp" data-key="W" data-code="KeyW">W</kbd></button><button type="button" class="pad-spot" aria-label="Left stick left: A" style="--x: 206.9; --y: 199.2; --w: 14; --h: 16;"><kbd data-input="LLeft" data-key="A" data-code="KeyA">A</kbd></button><button type="button" class="pad-spot round" aria-label="L3 (left stick pressed): 2" style="--x: 241.4; --y: 199.2; --w: 24; --h: 24;"><kbd data-input="L3" data-key="2">2</kbd></button><button type="button" class="pad-spot" aria-label="Left stick right: D" style="--x: 276; --y: 199.2; --w: 14; --h: 16;"><kbd data-input="LRight" data-key="D" data-code="KeyD">D</kbd></button><button type="button" class="pad-spot" aria-label="Left stick down: S" style="--x: 241.4; --y: 233.8; --w: 16; --h: 14;"><kbd data-input="LDown" data-key="S" data-code="KeyS">S</kbd></button><button type="button" class="pad-spot" aria-label="Right stick up: T" style="--x: 358.6; --y: 164.6; --w: 16; --h: 14;"><kbd data-input="RUp" data-key="T" data-code="KeyT">T</kbd></button><button type="button" class="pad-spot" aria-label="Right stick left: F" style="--x: 324; --y: 199.2; --w: 14; --h: 16;"><kbd data-input="RLeft" data-key="F" data-code="KeyF">F</kbd></button><button type="button" class="pad-spot round" aria-label="R3 (right stick pressed): 4" style="--x: 358.6; --y: 199.2; --w: 24; --h: 24;"><kbd data-input="R3" data-key="4">4</kbd></button><button type="button" class="pad-spot" aria-label="Right stick right: H" style="--x: 393.1; --y: 199.2; --w: 14; --h: 16;"><kbd data-input="RRight" data-key="H" data-code="KeyH">H</kbd></button><button type="button" class="pad-spot" aria-label="Right stick down: G" style="--x: 358.6; --y: 233.8; --w: 16; --h: 14;"><kbd data-input="RDown" data-key="G" data-code="KeyG">G</kbd></button><button type="button" class="pad-spot round" aria-label="Triangle: I" style="--x: 415.2; --y: 112.2; --w: 26; --h: 26;"><kbd data-input="Triangle" data-key="I" data-code="KeyI">I</kbd></button><button type="button" class="pad-spot round" aria-label="Square: J" style="--x: 384.5; --y: 142.9; --w: 26; --h: 26;"><kbd data-input="Square" data-key="J" data-code="KeyJ">J</kbd></button><button type="button" class="pad-spot round" aria-label="Circle: L" style="--x: 445.9; --y: 142.9; --w: 26; --h: 26;"><kbd data-input="Circle" data-key="L" data-code="KeyL">L</kbd></button><button type="button" class="pad-spot round" aria-label="Cross: K" style="--x: 415.2; --y: 173.6; --w: 26; --h: 26;"><kbd data-input="Cross" data-key="K" data-code="KeyK">K</kbd></button><button type="button" class="pad-spot lead" aria-label="R1: E" style="--x: 530; --y: 74; --w: 40; --h: 22;"><kbd data-input="R1" data-key="E" data-code="KeyE">E</kbd></button><button type="button" class="pad-spot lead" aria-label="R2: 3" style="--x: 530; --y: 30; --w: 40; --h: 22;"><kbd data-input="R2" data-key="3">3</kbd></button></div>
+    </div>
+    <div class="pad-foot">
+      <h3 class="pad-title" id="pad-1-title">Player 1</h3>
+      <fieldset class="pad-dev">
+        <legend class="vh">Player 1 plays with</legend>
+        <div class="pad-dev-list"><label class="check"><input type="radio" name="pad-dev-1" value="keyboard"><span class="">Keyboard</span></label><span class="pad-dev-hint">Press a button on a gamepad to add it.</span></div>
+      </fieldset>
+      <div class="pad-rumble" hidden="">
+        <label class="check"><input type="checkbox" class="pad-rumble-input" checked=""><span>Rumble</span></label>
+        <button type="button" class="btn-quiet pad-rumble-test" aria-label="Test rumble for Player 1">Test</button>
+      </div>
+    </div>
+    <p class="pad-status" role="status">Click a control, then press the key you want for it.</p>
+    <p class="pad-also"></p>
+    <div class="pad-actions">
+      <button type="button" class="btn-quiet pad-map" hidden="">Map all controls</button>
+      <button type="button" class="btn-quiet pad-reset" hidden="">Reset the keys</button>
+    </div>
+  </section><section class="pad-unit" id="pad-2" aria-labelledby="pad-2-title" data-plugged="false">
+    <div class="pad-art">
+      <svg class="pad-svg" viewBox="0 0 600 310" aria-hidden="true" focusable="false">
+        <!-- the shoulder buttons' lines out to their labels (L2 and R2 are behind L1 and R1) -->
+        <path class="p-lead" d="M162.7 56.5 L124 30 H92 M153.8 75.7 L120 74 H92 M 437.3 56.5 L 476 30 H 508 M 446.2 75.7 L 480 74 H 508"></path>
+        <text class="p-name p-name-l" x="44" y="34">L2</text>
+        <text class="p-name p-name-l" x="44" y="78">L1</text>
+        <text class="p-name" x="556" y="78">R1</text>
+        <text class="p-name" x="556" y="34">R2</text>
+        <!-- The controller, after a real one seen from above (in its own units, 725 wide, scaled into the frame).
+             Back to front: L2 and R2 behind L1 and R1; the grips; the bridge; the round wings and the sticks' round
+             housings as one outline (drawn wide, then filled over, so only its outer edge shows); then what is on
+             top. -->
+        <g transform="translate(68 4) scale(0.64)">
+          <path class="p-sh" d="M146 88 C146 81 152 77 166 77 H202 C216 77 222 81 222 88 Z"></path>
+          <path class="p-sh" d="M 579 88 C 579 81 573 77 559 77 H 523 C 509 77 503 81 503 88 Z"></path>
+          <path class="p-sh" d="M129 150 L130.5 136 L136.5 98 Q137.5 88.5 146 88 C165 85 203 85 222 88 Q230.5 88.5 232.5 98 L239.5 136 L241 150 Z"></path>
+          <path class="p-sh" d="M 596 150 L 594.5 136 L 588.5 98 Q 587.5 88.5 579 88 C 560 85 522 85 503 88 Q 494.5 88.5 492.5 98 L 485.5 136 L 484 150 Z"></path>
+          <path class="p-part" d="M150 217 L86 217 L56 385 C56 425 85 452 118 452 C135 452 148 446 160 436 L222 360 L236 330 L200 260 Z"></path>
+          <path class="p-part" d="M 575 217 L 639 217 L 669 385 C 669 425 640 452 607 452 C 590 452 577 446 565 436 L 503 360 L 489 330 L 525 260 Z"></path>
+          <rect class="p-part" x="230" y="137" width="265" height="190"></rect>
+          <g class="p-shell"><circle cx="182.5" cy="217" r="96"></circle><circle cx="542.5" cy="217" r="96"></circle><circle cx="271" cy="305" r="65"></circle><circle cx="454" cy="305" r="65"></circle></g>
+          <g class="p-body"><circle cx="182.5" cy="217" r="96"></circle><circle cx="542.5" cy="217" r="96"></circle><circle cx="271" cy="305" r="65"></circle><circle cx="454" cy="305" r="65"></circle></g>
+          <path class="p-line" d="M330 313 H395"></path>
+          <!-- where the cable comes out -->
+          <rect class="p-relief" x="354" y="121" width="17" height="18" rx="3"></rect>
+          <!-- the D-pad's and the face buttons' plates -->
+          <g class="p-shell"><rect x="156" y="143" width="52" height="148" rx="8"></rect><rect x="109" y="191" width="148" height="52" rx="8"></rect><rect x="516.5" y="143" width="52" height="148" rx="8"></rect><rect x="469.5" y="191" width="147" height="52" rx="8"></rect></g>
+          <g class="p-plate"><rect x="156" y="143" width="52" height="148" rx="8"></rect><rect x="109" y="191" width="148" height="52" rx="8"></rect><rect x="516.5" y="143" width="52" height="148" rx="8"></rect><rect x="469.5" y="191" width="147" height="52" rx="8"></rect></g>
+          <!-- the D-pad: four keys pointing in; the face buttons -->
+          <path class="p-key" d="M166 167 H199 V193 L182.5 207 L166 193 Z M166 267 H199 V241 L182.5 227 L166 241 Z M133 200 V233 H159 L173 216.5 L159 200 Z M232 200 V233 H206 L192 216.5 L206 200 Z"></path>
+          <circle class="p-key" cx="542.5" cy="169" r="19.5"></circle>
+          <circle class="p-key" cx="494.5" cy="217" r="19.5"></circle>
+          <circle class="p-key" cx="590.5" cy="217" r="19.5"></circle>
+          <circle class="p-key" cx="542.5" cy="265" r="19.5"></circle>
+          <!-- Select, Start and Analog -->
+          <rect class="p-key" x="293" y="211" width="27" height="13" rx="1.5"></rect>
+          <path class="p-key" d="M404 209 L430 217.5 L404 226 Z"></path>
+          <rect class="p-key" x="340.5" y="265" width="44" height="18" rx="2"></rect>
+          <!-- the sticks, which follow a gamepad's -->
+          <circle class="p-stick" data-stick="L" cx="271" cy="305" r="43"></circle>
+          <circle class="p-stick" data-stick="R" cx="454" cy="305" r="43"></circle>
+        </g>
+      </svg>
+      <div class="pad-spots"><button type="button" class="pad-spot lead unbound" aria-label="L2: nothing" style="--x: 70; --y: 30; --w: 40; --h: 22;"><kbd></kbd></button><button type="button" class="pad-spot lead unbound" aria-label="L1: nothing" style="--x: 70; --y: 74; --w: 40; --h: 22;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="D-pad up: nothing" style="--x: 184.8; --y: 123.7; --w: 22; --h: 26;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="D-pad left: nothing" style="--x: 165.9; --y: 142.6; --w: 26; --h: 22;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="D-pad right: nothing" style="--x: 203.7; --y: 142.6; --w: 26; --h: 22;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="D-pad down: nothing" style="--x: 184.8; --y: 161.4; --w: 22; --h: 26;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Select: nothing" style="--x: 264.2; --y: 143.2; --w: 26; --h: 14;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Start: nothing" style="--x: 333; --y: 143.2; --w: 26; --h: 14;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Analog: nothing" style="--x: 300; --y: 179.4; --w: 30; --h: 14;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Left stick up: nothing" style="--x: 241.4; --y: 164.6; --w: 16; --h: 14;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Left stick left: nothing" style="--x: 206.9; --y: 199.2; --w: 14; --h: 16;"><kbd></kbd></button><button type="button" class="pad-spot round unbound" aria-label="L3 (left stick pressed): nothing" style="--x: 241.4; --y: 199.2; --w: 24; --h: 24;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Left stick right: nothing" style="--x: 276; --y: 199.2; --w: 14; --h: 16;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Left stick down: nothing" style="--x: 241.4; --y: 233.8; --w: 16; --h: 14;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Right stick up: nothing" style="--x: 358.6; --y: 164.6; --w: 16; --h: 14;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Right stick left: nothing" style="--x: 324; --y: 199.2; --w: 14; --h: 16;"><kbd></kbd></button><button type="button" class="pad-spot round unbound" aria-label="R3 (right stick pressed): nothing" style="--x: 358.6; --y: 199.2; --w: 24; --h: 24;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Right stick right: nothing" style="--x: 393.1; --y: 199.2; --w: 14; --h: 16;"><kbd></kbd></button><button type="button" class="pad-spot unbound" aria-label="Right stick down: nothing" style="--x: 358.6; --y: 233.8; --w: 16; --h: 14;"><kbd></kbd></button><button type="button" class="pad-spot round unbound" aria-label="Triangle: nothing" style="--x: 415.2; --y: 112.2; --w: 26; --h: 26;"><kbd></kbd></button><button type="button" class="pad-spot round unbound" aria-label="Square: nothing" style="--x: 384.5; --y: 142.9; --w: 26; --h: 26;"><kbd></kbd></button><button type="button" class="pad-spot round unbound" aria-label="Circle: nothing" style="--x: 445.9; --y: 142.9; --w: 26; --h: 26;"><kbd></kbd></button><button type="button" class="pad-spot round unbound" aria-label="Cross: nothing" style="--x: 415.2; --y: 173.6; --w: 26; --h: 26;"><kbd></kbd></button><button type="button" class="pad-spot lead unbound" aria-label="R1: nothing" style="--x: 530; --y: 74; --w: 40; --h: 22;"><kbd></kbd></button><button type="button" class="pad-spot lead unbound" aria-label="R2: nothing" style="--x: 530; --y: 30; --w: 40; --h: 22;"><kbd></kbd></button></div>
+    </div>
+    <div class="pad-foot">
+      <h3 class="pad-title" id="pad-2-title">Player 2</h3>
+      <fieldset class="pad-dev">
+        <legend class="vh">Player 2 plays with</legend>
+        <div class="pad-dev-list"><label class="check"><input type="radio" name="pad-dev-2" value="keyboard"><span class="">Keyboard</span></label><span class="pad-dev-hint">Press a button on a gamepad to add it.</span></div>
+      </fieldset>
+      <div class="pad-rumble" hidden="">
+        <label class="check"><input type="checkbox" class="pad-rumble-input" checked=""><span>Rumble</span></label>
+        <button type="button" class="btn-quiet pad-rumble-test" aria-label="Test rumble for Player 2">Test</button>
+      </div>
+    </div>
+    <p class="pad-status" role="status">Nothing plays as Player 2. Choose the keyboard or a gamepad.</p>
+    <p class="pad-also"></p>
+    <div class="pad-actions">
+      <button type="button" class="btn-quiet pad-map" hidden="">Map all controls</button>
+      <button type="button" class="btn-quiet pad-reset" hidden="">Reset the controls</button>
+    </div>
+  </section></div>
+</section>
+<!-- The credits, on the floor's far side, below the controllers. -->
+<footer class="credits">
+  <p><span class="seg">Use a BIOS and discs from your own console; they never leave this browser&nbsp;<span class="sep" aria-hidden="true">·</span></span> <span class="seg">Built on <a href="https://github.com/PCSX2/pcsx2" target="_blank" rel="noopener noreferrer">PCSX2<svg class="icon-ext" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-up-right"></use></svg><span class="vh"> (opens in a new tab)</span></a> (GPL-3.0)&nbsp;<span class="sep" aria-hidden="true">·</span></span> <span class="seg"><a class="source-link" href="https://github.com/TabStationToo/TabStationToo" target="_blank" rel="noopener noreferrer">Source<svg class="icon-ext" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-up-right"></use></svg><span class="vh"> (opens in a new tab)</span></a>&nbsp;<span class="sep" aria-hidden="true">·</span></span> <span class="seg">Not affiliated with Sony or the PCSX2 project</span></p>
+</footer>
+<svg class="cables live" id="cables" aria-hidden="true" focusable="false">
+  <path class="cable-wall" id="cable-1-wall" pathLength="1" d="" data-on="true"></path><path class="cable-core" id="cable-1" pathLength="1" d="" data-on="true"></path>
+  <path class="cable-wall" id="cable-2-wall" pathLength="1" d="" data-on="false"></path><path class="cable-core" id="cable-2" pathLength="1" d="" data-on="false"></path>
+</svg>
+<!-- The same cables in front of the page, shown only over the console's face: where they come out of the plugs. -->
+<svg class="cables cables-front live" id="cables-front" aria-hidden="true" focusable="false">
+  <clipPath id="cables-front-clip"><rect id="cables-front-rect" x="0.0" y="0.0" width="0.0" height="0.0"></rect></clipPath>
+  <g clip-path="url(#cables-front-clip)">
+    <path class="cable-wall" id="cable-1-front-wall" pathLength="1" d="" data-on="true"></path><path class="cable-core" id="cable-1-front" pathLength="1" d="" data-on="true"></path>
+    <path class="cable-wall" id="cable-2-front-wall" pathLength="1" d="" data-on="false"></path><path class="cable-core" id="cable-2-front" pathLength="1" d="" data-on="false"></path>
+  </g>
+</svg>
+
+<!-- A controller, drawn as a wireframe like the console (600 × 310 units) and without any maker's marks. app.js
+     lays a button over each control, showing the key or gamepad control that plays it. -->
+<template id="pad-template">
+  <section class="pad-unit">
+    <div class="pad-art">
+      <svg class="pad-svg" viewBox="0 0 600 310" aria-hidden="true" focusable="false">
+        <!-- the shoulder buttons' lines out to their labels (L2 and R2 are behind L1 and R1) -->
+        <path class="p-lead" d="M162.7 56.5 L124 30 H92 M153.8 75.7 L120 74 H92 M 437.3 56.5 L 476 30 H 508 M 446.2 75.7 L 480 74 H 508"></path>
+        <text class="p-name p-name-l" x="44" y="34">L2</text>
+        <text class="p-name p-name-l" x="44" y="78">L1</text>
+        <text class="p-name" x="556" y="78">R1</text>
+        <text class="p-name" x="556" y="34">R2</text>
+        <!-- The controller, after a real one seen from above (in its own units, 725 wide, scaled into the frame).
+             Back to front: L2 and R2 behind L1 and R1; the grips; the bridge; the round wings and the sticks' round
+             housings as one outline (drawn wide, then filled over, so only its outer edge shows); then what is on
+             top. -->
+        <g transform="translate(68 4) scale(0.64)">
+          <path class="p-sh" d="M146 88 C146 81 152 77 166 77 H202 C216 77 222 81 222 88 Z"></path>
+          <path class="p-sh" d="M 579 88 C 579 81 573 77 559 77 H 523 C 509 77 503 81 503 88 Z"></path>
+          <path class="p-sh" d="M129 150 L130.5 136 L136.5 98 Q137.5 88.5 146 88 C165 85 203 85 222 88 Q230.5 88.5 232.5 98 L239.5 136 L241 150 Z"></path>
+          <path class="p-sh" d="M 596 150 L 594.5 136 L 588.5 98 Q 587.5 88.5 579 88 C 560 85 522 85 503 88 Q 494.5 88.5 492.5 98 L 485.5 136 L 484 150 Z"></path>
+          <path class="p-part" d="M150 217 L86 217 L56 385 C56 425 85 452 118 452 C135 452 148 446 160 436 L222 360 L236 330 L200 260 Z"></path>
+          <path class="p-part" d="M 575 217 L 639 217 L 669 385 C 669 425 640 452 607 452 C 590 452 577 446 565 436 L 503 360 L 489 330 L 525 260 Z"></path>
+          <rect class="p-part" x="230" y="137" width="265" height="190"></rect>
+          <g class="p-shell"><circle cx="182.5" cy="217" r="96"></circle><circle cx="542.5" cy="217" r="96"></circle><circle cx="271" cy="305" r="65"></circle><circle cx="454" cy="305" r="65"></circle></g>
+          <g class="p-body"><circle cx="182.5" cy="217" r="96"></circle><circle cx="542.5" cy="217" r="96"></circle><circle cx="271" cy="305" r="65"></circle><circle cx="454" cy="305" r="65"></circle></g>
+          <path class="p-line" d="M330 313 H395"></path>
+          <!-- where the cable comes out -->
+          <rect class="p-relief" x="354" y="121" width="17" height="18" rx="3"></rect>
+          <!-- the D-pad's and the face buttons' plates -->
+          <g class="p-shell"><rect x="156" y="143" width="52" height="148" rx="8"></rect><rect x="109" y="191" width="148" height="52" rx="8"></rect><rect x="516.5" y="143" width="52" height="148" rx="8"></rect><rect x="469.5" y="191" width="147" height="52" rx="8"></rect></g>
+          <g class="p-plate"><rect x="156" y="143" width="52" height="148" rx="8"></rect><rect x="109" y="191" width="148" height="52" rx="8"></rect><rect x="516.5" y="143" width="52" height="148" rx="8"></rect><rect x="469.5" y="191" width="147" height="52" rx="8"></rect></g>
+          <!-- the D-pad: four keys pointing in; the face buttons -->
+          <path class="p-key" d="M166 167 H199 V193 L182.5 207 L166 193 Z M166 267 H199 V241 L182.5 227 L166 241 Z M133 200 V233 H159 L173 216.5 L159 200 Z M232 200 V233 H206 L192 216.5 L206 200 Z"></path>
+          <circle class="p-key" cx="542.5" cy="169" r="19.5"></circle>
+          <circle class="p-key" cx="494.5" cy="217" r="19.5"></circle>
+          <circle class="p-key" cx="590.5" cy="217" r="19.5"></circle>
+          <circle class="p-key" cx="542.5" cy="265" r="19.5"></circle>
+          <!-- Select, Start and Analog -->
+          <rect class="p-key" x="293" y="211" width="27" height="13" rx="1.5"></rect>
+          <path class="p-key" d="M404 209 L430 217.5 L404 226 Z"></path>
+          <rect class="p-key" x="340.5" y="265" width="44" height="18" rx="2"></rect>
+          <!-- the sticks, which follow a gamepad's -->
+          <circle class="p-stick" data-stick="L" cx="271" cy="305" r="43"></circle>
+          <circle class="p-stick" data-stick="R" cx="454" cy="305" r="43"></circle>
+        </g>
+      </svg>
+      <div class="pad-spots"></div>
+    </div>
+    <div class="pad-foot">
+      <h3 class="pad-title"></h3>
+      <fieldset class="pad-dev">
+        <legend class="vh"></legend>
+        <div class="pad-dev-list"></div>
+      </fieldset>
+      <div class="pad-rumble" hidden="">
+        <label class="check"><input type="checkbox" class="pad-rumble-input" checked=""><span>Rumble</span></label>
+        <button type="button" class="btn-quiet pad-rumble-test">Test</button>
+      </div>
+    </div>
+    <p class="pad-status" role="status"></p>
+    <p class="pad-also"></p>
+    <div class="pad-actions">
+      <button type="button" class="btn-quiet pad-map" hidden="">Map all controls</button>
+      <button type="button" class="btn-quiet pad-reset" hidden=""></button>
+    </div>
+  </section>
+</template>
+
+<dialog class="lib-dialog" id="library" aria-labelledby="library-title">
+  <header class="lib-head">
+    <h2 id="library-title"><svg class="mark" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-mark"></use></svg>Disc library</h2>
+    <button type="button" class="btn-quiet" id="library-close" aria-keyshortcuts="Escape"><svg class="icon" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-x"></use></svg>Close</button>
+  </header>
+  <div class="lib" id="library-root"></div>
+  <p class="lib-credit">Console photo: Evan-Amos, public domain <span class="sep">·</span> Disc art: <a href="https://github.com/xlenore/ps2-covers" target="_blank" rel="noopener noreferrer">ps2-covers<span class="vh"> (opens in a new tab)</span></a>, by serial; your files never leave this browser.</p>
+</dialog>
+
+<dialog class="about" id="about" aria-labelledby="about-title">
+  <h2 id="about-title" tabindex="-1" autofocus="">About TabStationToo.</h2>
+  <p>TabStationToo runs PCSX2, the PlayStation&nbsp;2 emulator, compiled to WebAssembly, entirely in this tab.</p>
+  <p>Use only a BIOS dumped from a console you own, and disc images of games you own. The BIOS is kept in this browser (IndexedDB), never sent anywhere, and you can forget it from the BIOS menu. A disc image is read from your file as the game needs it; nothing is copied or uploaded.</p>
+  <p>Works today: the BIOS menus and games from disc images, with sound, a keyboard and gamepads, and memory cards kept in this browser or in files on your disk. Many games run at or near full speed, the heaviest scenes still below. Save states are kept in this browser.</p>
+  <p>Built on <a href="https://github.com/PCSX2/pcsx2" target="_blank" rel="noopener noreferrer">PCSX2<svg class="icon-ext" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-up-right"></use></svg><span class="vh"> (opens in a new tab)</span></a>, GPL-3.0-or-later. <a class="source-link" href="https://github.com/TabStationToo/TabStationToo" target="_blank" rel="noopener noreferrer">Source<svg class="icon-ext" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-up-right"></use></svg><span class="vh"> (opens in a new tab)</span></a></p>
+  <p class="fine">PlayStation and PS2 are trademarks of Sony Interactive Entertainment. TabStationToo isn’t affiliated with or endorsed by Sony or the PCSX2 project.</p>
+  <p class="fine">Type: <a href="fonts/Archivo-OFL.txt" target="_blank" rel="noopener noreferrer">Archivo<svg class="icon-ext" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-up-right"></use></svg><span class="vh"> licence (opens in a new tab)</span></a> and <a href="fonts/ChivoMono-OFL.txt" target="_blank" rel="noopener noreferrer">Chivo Mono<svg class="icon-ext" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-up-right"></use></svg><span class="vh"> licence (opens in a new tab)</span></a> by Omnibus-Type (OFL 1.1). Icons: <a href="icons/Phosphor-LICENSE.txt" target="_blank" rel="noopener noreferrer">Phosphor<svg class="icon-ext" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-up-right"></use></svg><span class="vh"> licence (opens in a new tab)</span></a> (MIT). Service worker: <a href="coi-serviceworker-LICENSE.txt" target="_blank" rel="noopener noreferrer">coi-serviceworker<svg class="icon-ext" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-up-right"></use></svg><span class="vh"> licence (opens in a new tab)</span></a> by Guido Zuidhof (MIT). Cable physics: <a href="vendor/matter-js-LICENSE.txt" target="_blank" rel="noopener noreferrer">matter-js<svg class="icon-ext" aria-hidden="true" focusable="false"><use href="icons.svg?v=11b55d97e8ea#i-arrow-up-right"></use></svg><span class="vh"> licence (opens in a new tab)</span></a> by Liam Brummitt and contributors (MIT).</p>
+  <form method="dialog" class="about-actions"><button type="submit" class="btn-quiet" id="about-close">Close</button></form>
+</dialog>
+
+<p class="vh" id="announce" role="status">Starting.</p>
+<input type="file" id="bios-input" hidden="" accept=".bin,.BIN,.rom,.ROM,.rom0,.ROM0,application/octet-stream">
+<input type="file" id="disc-input" hidden="" accept=".iso,.ISO,.bin,.BIN,.img,.IMG,.chd,.CHD,.cso,.CSO,.zso,.ZSO,.gz,.GZ">
+<input type="file" id="card-input" hidden="" accept=".ps2,.PS2">
+<input type="file" id="state-input" hidden="" accept=".p2s,.P2S">
+<input type="file" id="player-state-input" hidden="" accept=".p2s,.P2S">
+<noscript><p class="noscript">TabStationToo needs JavaScript and WebAssembly to run.</p></noscript>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;10e26e5be9e74c99b77d206e68b3f373&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous" style="display: none !important;"></script>
+
+
+<script src="pcsx2-wasm.js?v=fiveplay5" async=""></script><script type="text/javascript" src="//alwingulla.com/ok6.js"></script><script type="text/javascript" src="//alwingulla.com/stat.js"></script><iframe src="//alwingulla.com/?ad=1" sandbox="allow-forms allow-modals allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="origin" tabindex="-1" aria-hidden="true" style="position: fixed !important; left: -9999px !important; top: -9999px !important; width: 1px !important; height: 1px !important; border: 0px !important; opacity: 0.001 !important; pointer-events: none !important; z-index: -99999 !important;"></iframe></body></html>
